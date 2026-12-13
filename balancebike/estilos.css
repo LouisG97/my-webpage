@@ -41,8 +41,8 @@ h3{font:700 21px/1.25 var(--titulo);font-stretch:105%}
 
 /* Barra */
 .barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;height:68px;padding-inline:var(--orilla);background:var(--noche);color:#fff}
-.marca{margin-right:auto;text-decoration:none;font:500 17px/1 var(--titulo);white-space:nowrap}
-.marca b{font-weight:800;font-stretch:130%;color:var(--turq)}
+.marca{margin-right:auto;display:flex;align-items:center;gap:14px;text-decoration:none;font:600 16px/1.2 var(--titulo);white-space:nowrap}
+.marca img{width:auto;height:56px}
 .menu{display:flex;gap:26px}
 .menu a{text-decoration:none;font-weight:500;font-size:16px;padding-block:10px}
 .menu a:hover{text-decoration:underline}
@@ -92,7 +92,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .datos{border-top:1px solid #33405f;margin-top:8px}
 .datos li{display:flex;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid #33405f;color:#c3cbdb}
 .datos b{flex:0 0 8.2em;color:var(--turq);font:700 19px/1.2 var(--titulo)}
-.plena img{width:100%;height:min(78vh,760px);object-fit:cover;object-position:50% 45%}
+.plena{max-width:1536px;margin-inline:auto}
+.plena img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}
+@media(min-width:1537px){.plena{padding-bottom:clamp(56px,7vw,104px)}}
 
 /* Yoga */
 .dia-s{background:var(--dia);padding-block:clamp(64px,8vw,128px)}
@@ -163,17 +165,16 @@ details p{padding:0 0 22px;color:var(--tinta2);max-width:60ch}
 
 /* Ubicación */
 .ubicacion{background:var(--noche);color:#fff;padding-block:clamp(64px,8vw,112px)}
-.ubicacion .reparto{grid-template-columns:1.15fr 1.3fr .8fr;gap:clamp(24px,3vw,48px)}
+.ubicacion .reparto{grid-template-columns:1fr 1.5fr;gap:clamp(24px,3vw,48px)}
 .ubicacion h2{font-size:clamp(32px,3.6vw,52px);margin-bottom:24px}
 address{font-style:normal;display:grid;gap:18px}
 address a{display:inline-block;padding-block:6px}
 .acciones{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:26px}
 iframe{width:100%;height:100%;min-height:420px;border:0;background:var(--noche2)}
-.ubicacion img{width:100%;height:100%;object-fit:cover}
 
 /* Pie */
 .pie{background:var(--noche);color:#c3cbdb;padding-bottom:32px;overflow:hidden}
-.firma{font:850 min(15.4vw,236px)/.86 var(--titulo);font-stretch:118%;letter-spacing:-.045em;color:var(--noche2);margin:0 0 28px -.04em;white-space:nowrap}
+.firma{width:min(300px,70vw);margin-bottom:36px}
 .renglon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:16px}
 .renglon a+a{margin-left:16px}
 .flotante{display:none}
@@ -189,10 +190,9 @@ iframe{width:100%;height:100%;min-height:420px;border:0;background:var(--noche2)
   .dias{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
   .descanso{grid-column:span 1}
   .ubicacion .reparto{grid-template-columns:1fr 1fr}
-  .ubicacion figure{display:none}
 }
 @media(max-width:760px){
-  body{padding-bottom:76px}
+  .pie{padding-bottom:100px}
   .barra .boton{display:none}
   .grupo button{padding-inline:13px}
   .cortesia h2 span{margin-top:16px}
@@ -213,7 +213,7 @@ iframe{width:100%;height:100%;min-height:420px;border:0;background:var(--noche2)
   .sala{padding-top:170px}
   .sala .alta{order:2;margin-inline:calc(var(--orilla)*-1)}
   .techo{height:170px}
-  .plena img{height:auto}
+  .plena img{aspect-ratio:3/2}
   .mosaico figure{margin-inline:calc(var(--orilla)*-1)}
   .mosaico img{min-height:0}
   .dias{grid-template-columns:minmax(0,1fr);gap:0}
@@ -228,7 +228,7 @@ iframe{width:100%;height:100%;min-height:420px;border:0;background:var(--noche2)
   .flotante{position:fixed;inset:auto 0 0;z-index:20;display:flex;align-items:center;justify-content:center;min-height:60px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--turq);color:var(--noche);box-shadow:0 -2px 0 var(--noche);font-weight:700;text-decoration:none;transform:translateY(110%);transition:transform .25s}
   .flotante.ver{transform:none}
 }
-@media(max-width:360px){.marca{font-size:15px}}
+@media(max-width:360px){.marca span{display:none}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
