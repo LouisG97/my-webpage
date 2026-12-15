@@ -279,6 +279,7 @@
     .project .arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s, color .2s, transform .3s, border-color .2s;flex:none}
     .project .arrow svg{width:15px;height:15px}
     .project:hover .arrow{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:rotate(-45deg)}
+    :root[data-theme="dark"] .solo-claro,:root:not([data-theme="dark"]) .solo-oscuro{display:none}
     .project-wide{grid-column:1/-1}
     .project-wide .viewport{aspect-ratio:21/9}
     @media (max-width:760px){.work{grid-template-columns:1fr}.project-wide .viewport{aspect-ratio:16/10}}
@@ -606,7 +607,9 @@
             <div class="browser">
               <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><svg><use href="#i-lock"/></svg>waterbalancelab.com</div></div>
               <div class="viewport" style="--dur:7s">
-                <img class="shot" src="img/proyectos/waterbalancelab.jpg" alt="" width="1280" height="3309" loading="lazy" />
+                <!-- Una captura por tema: se muestra la que coincide con el modo claro/oscuro elegido -->
+                <img class="shot solo-claro" src="img/proyectos/waterbalancelab.jpg" alt="" width="1280" height="3309" loading="lazy" />
+                <img class="shot solo-oscuro" src="img/proyectos/waterbalancelab-dark.jpg" alt="" width="1280" height="3309" loading="lazy" />
                 <span class="hint"><svg><use href="#i-mouse"/></svg>Pasa el mouse</span>
               </div>
             </div>
