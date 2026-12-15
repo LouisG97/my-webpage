@@ -279,7 +279,9 @@
     .project .arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s, color .2s, transform .3s, border-color .2s;flex:none}
     .project .arrow svg{width:15px;height:15px}
     .project:hover .arrow{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:rotate(-45deg)}
-    @media (max-width:760px){.work{grid-template-columns:1fr}}
+    .project-wide{grid-column:1/-1}
+    .project-wide .viewport{aspect-ratio:21/9}
+    @media (max-width:760px){.work{grid-template-columns:1fr}.project-wide .viewport{aspect-ratio:16/10}}
 
     /* Lightbox */
     dialog.lightbox{width:min(1120px,94vw);height:min(92vh,960px);max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);overflow:hidden}
@@ -599,20 +601,37 @@
             <button class="overlay-link" type="button"><span class="sr-only">Ver proyecto Mar Guardado</span></button>
           </article>
 
-          <article class="project scroll-on-hover reveal" data-title="FAC Mantenimiento" data-desc="Servicios de mantenimiento integral para hogar y empresa, con agenda directa por WhatsApp." data-img="img/proyectos/fac.jpg" data-domain="facmantenimiento.com.mx">
+          <!-- Estos dos abren el sitio real directamente (el enlace es un <a>, no abre la vista ampliada) -->
+          <article class="project scroll-on-hover reveal" data-title="Water Balance Lab" data-desc="Calculadoras y guías para balancear el agua de albercas y jacuzzis." data-img="img/proyectos/waterbalancelab.jpg" data-domain="waterbalancelab.com" data-url="https://waterbalancelab.com/">
             <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><svg><use href="#i-lock"/></svg>facmantenimiento.com.mx</div></div>
+              <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><svg><use href="#i-lock"/></svg>waterbalancelab.com</div></div>
               <div class="viewport" style="--dur:7s">
-                <img class="shot" src="img/proyectos/fac.jpg" alt="" width="1280" height="3600" loading="lazy" />
+                <img class="shot" src="img/proyectos/waterbalancelab.jpg" alt="" width="1280" height="3309" loading="lazy" />
                 <span class="hint"><svg><use href="#i-mouse"/></svg>Pasa el mouse</span>
               </div>
             </div>
             <div class="project-body">
-              <div class="project-meta"><h3>FAC Mantenimiento</h3><span class="arrow"><svg><use href="#i-expand"/></svg></span></div>
-              <p>Mantenimiento integral para hogar y empresa, con agenda directa por WhatsApp.</p>
-              <div class="tags"><span class="tag">One-page</span><span class="tag">WhatsApp</span></div>
+              <div class="project-meta"><h3>Water Balance Lab</h3><span class="arrow"><svg><use href="#i-ext"/></svg></span></div>
+              <p>Calculadoras y guías en inglés para balancear el agua de albercas y jacuzzis.</p>
+              <div class="tags"><span class="tag">Calculadoras</span><span class="tag">SEO</span><span class="tag">Contenido</span></div>
             </div>
-            <button class="overlay-link" type="button"><span class="sr-only">Ver proyecto FAC Mantenimiento</span></button>
+            <a class="overlay-link" href="https://waterbalancelab.com/" target="_blank" rel="noopener"><span class="sr-only">Abrir waterbalancelab.com en una pestaña nueva</span></a>
+          </article>
+
+          <article class="project project-wide scroll-on-hover reveal" data-title="Balance Bike & Yoga" data-desc="Estudio de spinning y yoga en Guadalajara, con horario y reservas por WhatsApp." data-img="img/proyectos/balancebike.jpg" data-domain="joseluisgomez.com.mx/balancebike" data-url="https://joseluisgomez.com.mx/balancebike/">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><div class="browser-url"><svg><use href="#i-lock"/></svg>joseluisgomez.com.mx/balancebike</div></div>
+              <div class="viewport" style="--dur:8s">
+                <img class="shot" src="img/proyectos/balancebike.jpg" alt="" width="1280" height="3600" loading="lazy" />
+                <span class="hint"><svg><use href="#i-mouse"/></svg>Pasa el mouse</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><h3>Balance Bike & Yoga</h3><span class="arrow"><svg><use href="#i-ext"/></svg></span></div>
+              <p>Estudio de spinning y yoga en Guadalajara: horario interactivo, reservas por WhatsApp y datos para Google y las IAs.</p>
+              <div class="tags"><span class="tag">Responsivo</span><span class="tag">Horario</span><span class="tag">SEO local</span></div>
+            </div>
+            <a class="overlay-link" href="https://joseluisgomez.com.mx/balancebike/" target="_blank" rel="noopener"><span class="sr-only">Abrir el sitio de Balance Bike & Yoga en una pestaña nueva</span></a>
           </article>
         </div>
       </div>
@@ -905,6 +924,7 @@
       // Vista ampliada de proyectos
       var lb = $('#lightbox'), lbImg = $('#lbImg'), lbVisit = $('#lbVisit');
       $$('.project').forEach(function(p){
+        if ($('.overlay-link', p).tagName === 'A') return; // abre el sitio real
         $('.overlay-link', p).addEventListener('click', function(){
           $('#lbTitle').textContent = p.dataset.title;
           $('#lbDesc').textContent = p.dataset.desc;
