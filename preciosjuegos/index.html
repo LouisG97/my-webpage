@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Captura de precios</title>
+<style>
+  :root { --bg: #f6f4ef; --card: #fff; --ink: #1d2320; --muted: #66706b; --line: #e1ddd3; --felt: #1f6b4f; --warn: #b45309; --bad: #b42318; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141816; --card: #1d2320; --ink: #eef1ee; --muted: #9aa49f; --line: #2e3632; --felt: #3fa77c; --warn: #f0a24b; --bad: #f07167; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 14px 120px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+  input:focus { outline: 2px solid var(--felt); outline-offset: 1px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 11px 18px; background: var(--felt); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .row-login { display: flex; gap: 8px; margin-top: 8px; }
+  .help { margin: 14px 0; }
+  .help li { margin-bottom: 4px; }
+  .toolbar { display: flex; gap: 8px; align-items: center; margin: 16px 0 10px; flex-wrap: wrap; }
+  .toolbar input { flex: 1; min-width: 180px; }
+  ul.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .game { display: grid; grid-template-columns: 56px 1fr 120px; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .game.done { border-color: color-mix(in srgb, var(--felt) 55%, var(--line)); }
+  .game img, .game .noimg { width: 56px; height: 56px; object-fit: contain; background: #fff; border-radius: 8px; }
+  .game .title { font-weight: 600; line-height: 1.2; }
+  .game .meta { font-size: .82rem; color: var(--muted); }
+  .game a { color: var(--felt); font-size: .9rem; font-weight: 600; }
+  .game input { text-align: right; padding: 9px 10px; }
+  .game .note { grid-column: 2 / 4; font-size: .82rem; color: var(--warn); margin-top: -4px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px 14px; }
+  .bar .in { max-width: 760px; margin: 0 auto; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+  .msg { margin: 10px 0; font-weight: 600; }
+  .msg.ok { color: var(--felt); }
+  .msg.err { color: var(--bad); }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) { .game { grid-template-columns: 48px 1fr 100px; gap: 10px; } .game img, .game .noimg { width: 48px; height: 48px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Captura de precios</h1>
+  <p class="muted">LudoTracker. Página privada para anotar los precios de Mercado Libre.</p>
+
+  <section id="login" class="card">
+    <label for="clave">Contraseña</label>
+    <form class="row-login" id="loginForm">
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="loginMsg" class="msg err" hidden></p>
+  </section>
+
+  <section id="app" hidden>
+    <ol class="help muted">
+      <li>Abre cada juego en Mercado Libre.</li>
+      <li>Anota el precio principal que muestra la ficha, el del botón de compra, en artículo nuevo. Sin envío y sin centavos.</li>
+      <li>Si no hay artículo nuevo disponible o la ficha muestra otro juego, déjalo en blanco.</li>
+      <li>Puedes guardar a la mitad y seguir después. Lo que escribas se queda en este navegador hasta que guardes.</li>
+    </ol>
+    <div class="toolbar">
+      <input id="filter" type="search" placeholder="Buscar juego">
+      <button id="onlyPending" class="ghost" type="button">Solo pendientes</button>
+    </div>
+    <ul id="games" class="games"></ul>
+  </section>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <span><strong id="count">0</strong> de <span id="total">0</span> anotados hoy</span>
+    <button id="save" type="button" disabled>Guardar precios</button>
+  </div>
+  <div class="in"><p id="msg" class="msg" hidden></p></div>
+</div>
+
+<script>
+(() => {
+  const API = '/api/precios';
+  const DRAFT = 'preciosjuegos-borrador';
+  const $ = (id) => document.getElementById(id);
+  let clave = sessionStorage.getItem('preciosjuegos-clave') || '';
+  let games = [];
+  let today = '';
+  let draft = {};
+  let pendingOnly = false;
+
+  const money = (n) => '$' + Number(n).toLocaleString('es-MX');
+  const dateText = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('es-MX', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+  function loadDraft() {
+    try { const d = JSON.parse(localStorage.getItem(DRAFT) || '{}'); draft = d.date === today ? d.prices || {} : {}; } catch { draft = {}; }
+  }
+  function saveDraft() { localStorage.setItem(DRAFT, JSON.stringify({ date: today, prices: draft })); }
+
+  async function call(method, body) {
+    const res = await fetch(API, {
+      method,
+      headers: { 'x-clave': clave, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || `Error ${res.status}`), { status: res.status });
+    return data;
+  }
+
+  function noteFor(g, value) {
+    if (!value || !g.last) return '';
+    const prev = g.last[1];
+    const change = (value - prev) / prev;
+    if (Math.abs(change) >= 0.35) return `Ojo: es ${Math.round(Math.abs(change) * 100)}% ${change > 0 ? 'más' : 'menos'} que el último registro (${money(prev)}). Revisa que sea el mismo juego y edición.`;
+    return '';
+  }
+
+  function render() {
+    const q = $('filter').value.trim().toLowerCase();
+    const list = $('games');
+    list.textContent = '';
+    for (const g of games) {
+      const value = draft[g.slug] || '';
+      const doneToday = g.last && g.last[0] === today;
+      if (q && !g.title.toLowerCase().includes(q)) continue;
+      if (pendingOnly && (value || doneToday)) continue;
+      const li = document.createElement('li');
+      li.className = 'game' + (value || doneToday ? ' done' : '');
+      const img = g.image ? Object.assign(document.createElement('img'), { src: g.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : Object.assign(document.createElement('div'), { className: 'noimg' });
+      const info = document.createElement('div');
+      const title = Object.assign(document.createElement('div'), { className: 'title', textContent: g.title });
+      const meta = Object.assign(document.createElement('div'), { className: 'meta', textContent: g.last ? `Último: ${money(g.last[1])}, ${dateText(g.last[0])}${doneToday ? ' (hoy)' : ''}` : 'Sin registros todavía' });
+      const link = Object.assign(document.createElement('a'), { href: g.url, target: '_blank', rel: 'noopener', textContent: 'Abrir en Mercado Libre' });
+      info.append(title, meta, link);
+      const input = Object.assign(document.createElement('input'), { type: 'number', inputMode: 'numeric', min: '20', step: '1', placeholder: '$', value, ariaLabel: `Precio de ${g.title}` });
+      const note = Object.assign(document.createElement('div'), { className: 'note', textContent: noteFor(g, Number(value)) });
+      input.addEventListener('input', () => {
+        const v = input.value.trim();
+        if (v) draft[g.slug] = v; else delete draft[g.slug];
+        saveDraft();
+        note.textContent = noteFor(g, Number(v));
+        li.classList.toggle('done', !!v || doneToday);
+        updateCount();
+      });
+      li.append(img, info, input, note);
+      list.append(li);
+    }
+    updateCount();
+  }
+
+  function updateCount() {
+    const done = games.filter((g) => draft[g.slug] || (g.last && g.last[0] === today)).length;
+    $('count').textContent = done;
+    $('total').textContent = games.length;
+    $('save').disabled = !Object.keys(draft).length;
+  }
+
+  function showMsg(text, ok) {
+    const m = $('msg');
+    m.textContent = text;
+    m.className = 'msg ' + (ok ? 'ok' : 'err');
+    m.hidden = !text;
+  }
+
+  async function load() {
+    const data = await call('GET');
+    games = data.games;
+    today = data.today;
+    loadDraft();
+    $('login').hidden = true;
+    $('app').hidden = false;
+    $('bar').hidden = false;
+    render();
+  }
+
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clave = $('clave').value;
+    $('loginMsg').hidden = true;
+    try {
+      await load();
+      sessionStorage.setItem('preciosjuegos-clave', clave);
+    } catch (err) {
+      $('loginMsg').textContent = err.message;
+      $('loginMsg').hidden = false;
+    }
+  });
+
+  $('filter').addEventListener('input', render);
+  $('onlyPending').addEventListener('click', () => {
+    pendingOnly = !pendingOnly;
+    $('onlyPending').textContent = pendingOnly ? 'Ver todos' : 'Solo pendientes';
+    render();
+  });
+
+  $('save').addEventListener('click', async () => {
+    const prices = {};
+    for (const [slug, v] of Object.entries(draft)) prices[slug] = Number(v);
+    $('save').disabled = true;
+    showMsg('Guardando...', true);
+    try {
+      const r = await call('POST', { prices });
+      draft = {};
+      saveDraft();
+      showMsg(`Listo: ${r.saved} precios guardados con fecha ${dateText(r.date)}. El sitio se actualiza en un par de minutos.`, true);
+      await load();
+    } catch (err) {
+      showMsg(err.message, false);
+      updateCount();
+    }
+  });
+
+  if (clave) load().catch(() => { sessionStorage.removeItem('preciosjuegos-clave'); clave = ''; });
+})();
+</script>
+</body>
+</html>
