@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /preciosjuegos/
+Disallow: /api/
+
+Sitemap: https://joseluisgomez.com.mx/sitemap.xml
