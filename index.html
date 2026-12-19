@@ -199,7 +199,7 @@
     .nav.scrolled{background:color-mix(in srgb, var(--bg) 78%, transparent);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-color:var(--line)}
     .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
-    .brand-mark{width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em}
+    .brand-mark{width:36px;height:36px;border-radius:10px;display:block;flex:none;background:#1c1915}
     .brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.2}
     .nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
     .nav-links a{display:block;padding:8px 14px;border-radius:999px;font-size:14px;color:var(--ink-2);transition:background .2s, color .2s}
@@ -414,7 +414,8 @@
     :root[data-theme="dark"] .contact{border-color:var(--line)}
     .contact::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;background:radial-gradient(circle at 40% 40%, rgba(228,87,46,.50), transparent 60%), radial-gradient(circle at 70% 70%, rgba(242,181,68,.30), transparent 60%);filter:blur(10px);pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
     @keyframes drift{to{transform:translate(-120px,80px) scale(1.15)}}
-    .contact > *{position:relative}
+    .contact > *{position:relative;min-width:0}
+    .contact-item > span:not(.ico):not(.copy){min-width:0;overflow-wrap:anywhere}
     .contact .eyebrow{color:rgba(255,255,255,.6)}
     .contact h2{margin-top:14px}
     .contact p{color:rgba(255,255,255,.72);font-size:17px;max-width:40ch}
@@ -433,9 +434,11 @@
     .field textarea{min-height:120px;resize:vertical}
     .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);background:var(--surface)}
     .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form > *,.row > *,.field > *{min-width:0}
     .form .btn{width:100%;height:52px}
     .form-note{font-size:12px;color:var(--muted);text-align:center;margin:0}
-    @media (max-width:960px){.contact{grid-template-columns:1fr;padding:48px 28px;border-radius:22px}}
+    @media (max-width:960px){.contact{grid-template-columns:minmax(0,1fr);padding:48px 28px;border-radius:22px}}
+    @media (max-width:420px){.contact{padding:40px 20px}.form{padding:22px 18px}.contact-item{font-size:15px;gap:12px;padding:12px 14px}.contact-item .ico{width:34px;height:34px}}
     @media (max-width:520px){.row{grid-template-columns:1fr}}
 
     /* Footer */
@@ -486,7 +489,7 @@
   <header class="nav" id="nav">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Inicio">
-        <span class="brand-mark">JG</span>
+        <img class="brand-mark" src="/img/logo-jg-96.png" alt="" width="36" height="36" />
         <span>José Luis Gómez<small>Desarrollador web</small></span>
       </a>
       <ul class="nav-links">
@@ -810,7 +813,7 @@
               </a>
               <button class="contact-item" type="button" id="copyMail" data-email="gmzluiis@gmail.com">
                 <span class="ico"><svg><use href="#i-mail"/></svg></span>
-                <span><small>Email</small>gmzluiis@gmail.com</span>
+                <span><small>Email</small>gmzluiis@<wbr>gmail.com</span>
                 <span class="copy">Copiar</span>
               </button>
             </div>
