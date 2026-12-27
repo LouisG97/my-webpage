@@ -35,6 +35,8 @@
   .game input { text-align: right; padding: 9px 10px; }
   .game .cell { display: grid; gap: 6px; }
   .game .same { padding: 6px 8px; font-size: .8rem; background: transparent; color: var(--felt); border: 1px solid color-mix(in srgb, var(--felt) 45%, var(--line)); }
+  .game .same[aria-pressed="true"] { background: var(--warn); color: var(--bg); border-color: var(--warn); }
+  .game .none { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
   .game .note { grid-column: 2 / 4; font-size: .82rem; color: var(--warn); margin-top: -4px; }
   .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px 14px; }
   .bar .in { max-width: 760px; margin: 0 auto; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
@@ -64,7 +66,8 @@
       <li>Abre cada juego en Mercado Libre.</li>
       <li>Anota el precio principal que muestra la ficha, el del botón de compra, en artículo nuevo. Sin envío y sin centavos.</li>
       <li>Si el precio sigue igual que el último registro, usa el botón <strong>Sin cambio</strong>. Úsalo solo después de abrir la ficha y ver el precio.</li>
-      <li>Si no hay artículo nuevo disponible o la ficha muestra otro juego, déjalo en blanco.</li>
+      <li>Si la ficha no tiene artículo nuevo a la venta, usa <strong>No disponible</strong>: el sitio quita el botón de compra. La marca se quita sola cuando registres un precio.</li>
+      <li>Si la ficha muestra otro juego, déjalo en blanco.</li>
       <li>Puedes guardar a la mitad y seguir después. Lo que escribas se queda en este navegador hasta que guardes.</li>
     </ol>
     <div class="toolbar">
@@ -77,8 +80,8 @@
 
 <div class="bar" id="bar" hidden>
   <div class="in">
-    <span><strong id="count">0</strong> de <span id="total">0</span> anotados hoy</span>
-    <button id="save" type="button" disabled>Guardar precios</button>
+    <span><strong id="count">0</strong> de <span id="total">0</span> revisados hoy</span>
+    <button id="save" type="button" disabled>Guardar</button>
   </div>
   <div class="in"><p id="msg" class="msg" hidden></p></div>
 </div>
@@ -92,15 +95,16 @@
   let games = [];
   let today = '';
   let draft = {};
+  let out = {}; // juegos marcados como no disponibles, sin guardar
   let pendingOnly = false;
 
   const money = (n) => '$' + Number(n).toLocaleString('es-MX');
   const dateText = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('es-MX', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
   function loadDraft() {
-    try { const d = JSON.parse(localStorage.getItem(DRAFT) || '{}'); draft = d.date === today ? d.prices || {} : {}; } catch { draft = {}; }
+    try { const d = JSON.parse(localStorage.getItem(DRAFT) || '{}'); const ok = d.date === today; draft = ok ? d.prices || {} : {}; out = ok ? d.out || {} : {}; } catch { draft = {}; out = {}; }
   }
-  function saveDraft() { localStorage.setItem(DRAFT, JSON.stringify({ date: today, prices: draft })); }
+  function saveDraft() { localStorage.setItem(DRAFT, JSON.stringify({ date: today, prices: draft, out })); }
 
   async function call(method, body) {
     const res = await fetch(API, {
@@ -121,31 +125,39 @@
     return '';
   }
 
+  const checkedToday = (g) => (g.last && g.last[0] === today) || g.soldOut === today;
+  const isDone = (g) => !!draft[g.slug] || !!out[g.slug] || checkedToday(g);
+
+  function metaFor(g) {
+    const last = g.last ? `Último: ${money(g.last[1])}, ${dateText(g.last[0])}${g.last[0] === today ? ' (hoy)' : ''}` : 'Sin registros todavía';
+    return g.soldOut ? `${last}. No disponible, visto el ${dateText(g.soldOut)}${g.soldOut === today ? ' (hoy)' : ''}` : last;
+  }
+
   function render() {
     const q = $('filter').value.trim().toLowerCase();
     const list = $('games');
     list.textContent = '';
     for (const g of games) {
       const value = draft[g.slug] || '';
-      const doneToday = g.last && g.last[0] === today;
       if (q && !g.title.toLowerCase().includes(q)) continue;
-      if (pendingOnly && (value || doneToday)) continue;
+      if (pendingOnly && isDone(g)) continue;
       const li = document.createElement('li');
-      li.className = 'game' + (value || doneToday ? ' done' : '');
+      li.className = 'game' + (isDone(g) ? ' done' : '');
       const img = g.image ? Object.assign(document.createElement('img'), { src: g.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : Object.assign(document.createElement('div'), { className: 'noimg' });
       const info = document.createElement('div');
       const title = Object.assign(document.createElement('div'), { className: 'title', textContent: g.title });
-      const meta = Object.assign(document.createElement('div'), { className: 'meta', textContent: g.last ? `Último: ${money(g.last[1])}, ${dateText(g.last[0])}${doneToday ? ' (hoy)' : ''}` : 'Sin registros todavía' });
+      const meta = Object.assign(document.createElement('div'), { className: 'meta', textContent: metaFor(g) });
       const link = Object.assign(document.createElement('a'), { href: g.url, target: '_blank', rel: 'noopener', textContent: 'Abrir en Mercado Libre' });
       info.append(title, meta, link);
       const input = Object.assign(document.createElement('input'), { type: 'number', inputMode: 'numeric', min: '20', step: '1', placeholder: '$', value, ariaLabel: `Precio de ${g.title}` });
       const note = Object.assign(document.createElement('div'), { className: 'note', textContent: noteFor(g, Number(value)) });
       input.addEventListener('input', () => {
         const v = input.value.trim();
-        if (v) draft[g.slug] = v; else delete draft[g.slug];
+        if (v) { draft[g.slug] = v; delete out[g.slug]; } else delete draft[g.slug];
+        none.setAttribute('aria-pressed', String(!!out[g.slug]));
         saveDraft();
         note.textContent = noteFor(g, Number(v));
-        li.classList.toggle('done', !!v || doneToday);
+        li.classList.toggle('done', isDone(g));
         updateCount();
       });
       const cell = Object.assign(document.createElement('div'), { className: 'cell' });
@@ -156,6 +168,15 @@
         same.addEventListener('click', () => { input.value = g.last[1]; input.dispatchEvent(new Event('input')); });
         cell.append(same);
       }
+      const none = Object.assign(document.createElement('button'), { type: 'button', className: 'same none', textContent: 'No disponible' });
+      none.title = 'Ya revisé la ficha y no tiene artículo nuevo a la venta';
+      none.setAttribute('aria-pressed', String(!!out[g.slug]));
+      none.addEventListener('click', () => {
+        if (out[g.slug]) delete out[g.slug]; else out[g.slug] = true;
+        input.value = '';
+        input.dispatchEvent(new Event('input'));
+      });
+      cell.append(none);
       li.append(img, info, cell, note);
       list.append(li);
     }
@@ -163,10 +184,10 @@
   }
 
   function updateCount() {
-    const done = games.filter((g) => draft[g.slug] || (g.last && g.last[0] === today)).length;
+    const done = games.filter(isDone).length;
     $('count').textContent = done;
     $('total').textContent = games.length;
-    $('save').disabled = !Object.keys(draft).length;
+    $('save').disabled = !Object.keys(draft).length && !Object.keys(out).length;
   }
 
   function showMsg(text, ok) {
@@ -213,10 +234,11 @@
     $('save').disabled = true;
     showMsg('Guardando...', true);
     try {
-      const r = await call('POST', { prices });
+      const r = await call('POST', { prices, soldOut: Object.keys(out) });
       draft = {};
+      out = {};
       saveDraft();
-      showMsg(`Listo: ${r.saved} precios guardados con fecha ${dateText(r.date)}. El sitio se actualiza en un par de minutos.`, true);
+      showMsg(`Listo: ${r.saved} precios${r.soldOut ? ` y ${r.soldOut} no disponibles` : ''} guardados con fecha ${dateText(r.date)}. El sitio se actualiza en un par de minutos.`, true);
       await load();
     } catch (err) {
       showMsg(err.message, false);

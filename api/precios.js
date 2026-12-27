@@ -1,6 +1,7 @@
 // Captura manual de precios para LudoTracker.
 // GET  -> lista de juegos (de src/data/ml-catalog.json) con su último precio registrado.
-// POST -> { prices: { slug: precio } } agrega un registro con la fecha de hoy (Ciudad de México)
+// POST -> { prices: { slug: precio }, soldOut: [slug] } agrega un registro con la fecha de hoy (Ciudad de México)
+//         y marca como no disponibles los juegos de soldOut (registrar un precio quita la marca)
 //         a src/data/prices.json del repo LouisG97/ludotracker. Vercel reconstruye el sitio solo.
 // Variables de entorno en Vercel (las pone el dueño, nunca van en el código):
 //   PRECIOS_PASSWORD  contraseña de la página
@@ -77,6 +78,7 @@ module.exports = async (req, res) => {
             url: `https://www.mercadolibre.com.mx/p/${g.id}`,
             image: g.image || null,
             last: hist[hist.length - 1] || null,
+            soldOut: prices.soldOut?.[slug] || null,
             records: hist.length,
           };
         })
@@ -97,8 +99,13 @@ module.exports = async (req, res) => {
         }
         clean[slug] = n;
       }
+      const out = [...new Set(Array.isArray(body.soldOut) ? body.soldOut : [])];
+      for (const slug of out) {
+        if (!Object.hasOwn(catalog.games || {}, slug)) return send(res, 400, { error: `Juego desconocido: ${slug}` });
+        if (clean[slug]) return send(res, 400, { error: `${catalog.games[slug].title || slug} tiene precio y también está marcado como no disponible.` });
+      }
       const count = Object.keys(clean).length;
-      if (!count) return send(res, 400, { error: 'No hay precios para guardar.' });
+      if (!count && !out.length) return send(res, 400, { error: 'No hay nada para guardar.' });
 
       const date = today();
       for (let attempt = 1; attempt <= 3; attempt++) {
@@ -108,19 +115,24 @@ module.exports = async (req, res) => {
           const hist = (db.games[slug] || []).filter(([d]) => d !== date);
           hist.push([date, price]);
           db.games[slug] = hist;
+          if (db.soldOut) delete db.soldOut[slug];
         }
-        db.updated = date;
+        if (out.length) {
+          db.soldOut ??= {};
+          for (const slug of out) db.soldOut[slug] = date;
+        }
+        if (count) db.updated = date;
         const put = await gh(PRICES, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            message: `Precios a mano del ${date} (${count} juegos)`,
+            message: `Precios a mano del ${date} (${count} juegos${out.length ? `, ${out.length} no disponibles` : ''})`,
             content: Buffer.from(JSON.stringify(db, null, 1) + '\n').toString('base64'),
             sha,
             committer: { name: 'ludotracker-precios', email: '41898282+github-actions[bot]@users.noreply.github.com' },
           }),
         });
-        if (put.status === 200 || put.status === 201) return send(res, 200, { saved: count, date });
+        if (put.status === 200 || put.status === 201) return send(res, 200, { saved: count, soldOut: out.length, date });
         if (put.status !== 409 && put.status !== 422) {
           return send(res, 502, { error: `GitHub respondió ${put.status} al guardar.` });
         }
