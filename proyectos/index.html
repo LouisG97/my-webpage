@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proyectos | José Luis Gómez</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // Mismo tema que la página de inicio
+  (function(){
+    var t = null; try { t = localStorage.getItem('theme'); } catch(e){}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  :root{--bg:#f5f1ea;--surface:#fffdf9;--chip:#efe9df;--ink:#1c1915;--ink-2:#4a443c;--muted:#6f675c;--line:#e6dfd3;--line-2:#d6cdbe;--accent:#cf4520;--on-accent:#fff;--bad:#b42318;color-scheme:light}
+  :root[data-theme="dark"]{--bg:#12100e;--surface:#1a1714;--chip:#26211d;--ink:#f3eee6;--ink-2:#c9c0b3;--muted:#a1978a;--line:#2a2521;--line-2:#3a332d;--accent:#ff7a4d;--on-accent:#12100e;--bad:#ff8f80;color-scheme:dark}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;font:16px/1.5 "Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  header,main{max-width:860px;margin:0 auto;padding:0 20px}
+  header{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600}
+  .brand img{width:36px;height:36px;border-radius:10px;display:block}
+  main{padding-top:32px;padding-bottom:80px}
+  h1{font-size:clamp(34px,6vw,48px);line-height:1.08;letter-spacing:-.035em;font-weight:600;margin:0 0 24px}
+  h2{font-size:18px;letter-spacing:-.01em;font-weight:600;margin:40px 0 12px}
+  button,input{font:inherit;color:inherit}
+  .plain{background:none;border:1px solid var(--line-2);border-radius:999px;height:40px;padding:0 16px;font-size:14px;cursor:pointer}
+  .plain:hover{background:var(--surface)}
+  .login{max-width:400px}
+  .login label{display:block;font-weight:500;margin-bottom:8px}
+  .login .row{display:flex;gap:8px}
+  .login input{flex:1;min-width:0;height:48px;padding:0 16px;background:var(--surface);border:1px solid var(--line-2);border-radius:12px}
+  .login button{height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:500;cursor:pointer}
+  .login button:disabled{opacity:.6;cursor:default}
+  .err{color:var(--bad);margin:12px 0 0}
+  ul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  li + li{border-top:1px solid var(--line)}
+  li a{display:flex;align-items:center;gap:16px;padding:14px 16px;transition:background .15s}
+  li a:hover{background:var(--chip)}
+  li a:focus-visible{outline-offset:-3px;border-radius:16px}
+  .thumb{flex:none;width:72px;height:48px;border-radius:8px;background:var(--chip);color:var(--ink-2);display:grid;place-items:center;font-weight:600;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  li a:hover .thumb{background:var(--bg)}
+  .info{flex:1;min-width:0}
+  .name{font-weight:600}
+  .desc{display:block;color:var(--ink-2);font-size:15px;line-height:1.4}
+  .host{color:var(--muted);font-size:14px;white-space:nowrap}
+  .status{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--line-2);border-radius:6px;font-size:13px;color:var(--ink-2)}
+  @media (max-width:640px){.host{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/img/logo-jg-96.png" alt="" width="36" height="36">José Luis Gómez</a>
+  <button class="plain" id="logout" type="button" hidden>Salir</button>
+</header>
+<main>
+  <h1>Proyectos</h1>
+  <form class="login" id="login">
+    <label for="clave">Contraseña</label>
+    <div class="row">
+      <input id="clave" type="password" autocomplete="current-password" required autofocus>
+      <button type="submit" id="enter">Entrar</button>
+    </div>
+    <p class="err" id="msg" role="alert" hidden></p>
+  </form>
+  <div id="list" hidden></div>
+</main>
+<script>
+(() => {
+  const KEY = 'proyectos-clave';
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get() { try { return sessionStorage.getItem(KEY) || ''; } catch { return ''; } },
+    set(v) { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch {} },
+  };
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function row(p) {
+    const url = new URL(p.url, location.origin);
+    const a = el('a');
+    a.href = url.href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    const thumb = el('span', 'thumb', p.image ? '' : p.title[0]);
+    thumb.setAttribute('aria-hidden', 'true');
+    if (p.image) {
+      const img = el('img');
+      img.src = p.image; img.alt = ''; img.loading = 'lazy';
+      thumb.append(img);
+    }
+    const info = el('span', 'info');
+    info.append(el('span', 'name', p.title));
+    if (p.status) info.append(el('span', 'status', p.status));
+    info.append(el('span', 'desc', p.text));
+    const path = p.url.startsWith('/') ? p.url : url.host.replace(/^www\./, '') + (url.pathname === '/' ? '' : url.pathname);
+    a.append(thumb, info, el('span', 'host', path));
+    const li = el('li');
+    li.append(a);
+    return li;
+  }
+
+  function show(groups) {
+    const list = $('list');
+    list.textContent = '';
+    for (const g of groups) {
+      const ul = el('ul');
+      ul.append(...g.items.map(row));
+      list.append(el('h2', '', g.name), ul);
+    }
+    list.hidden = false;
+    $('login').hidden = true;
+    $('logout').hidden = false;
+  }
+
+  function fail(text) {
+    $('msg').textContent = text;
+    $('msg').hidden = false;
+  }
+
+  async function enter(clave) {
+    $('msg').hidden = true;
+    $('enter').disabled = true;
+    try {
+      const res = await fetch('/api/proyectos', { headers: { 'x-clave': encodeURIComponent(clave) } });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        store.set(clave);
+        $('clave').value = '';
+        show(data.groups);
+      } else {
+        if (res.status === 401) store.set('');
+        fail(data.error || 'No se pudo abrir la lista. Intenta de nuevo.');
+        $('clave').select();
+      }
+    } catch {
+      fail('No hay conexión. Intenta de nuevo.');
+    } finally {
+      $('enter').disabled = false;
+    }
+  }
+
+  $('login').addEventListener('submit', (e) => { e.preventDefault(); enter($('clave').value); });
+  $('logout').addEventListener('click', () => {
+    store.set('');
+    $('list').textContent = '';
+    $('list').hidden = true;
+    $('logout').hidden = true;
+    $('login').hidden = false;
+    $('clave').focus();
+  });
+  if (store.get()) enter(store.get());
+})();
+</script>
+</body>
+</html>
