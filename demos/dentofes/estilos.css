@@ -10,7 +10,7 @@
   --orilla:max(5vw,20px,(100vw - 1320px)/2);
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--blanco);color:var(--tinta);font:17px/1.6 var(--texto);overflow-x:clip}
 h1,h2,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -32,8 +32,8 @@ h2{font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1.06}
 
 .propuesta{background:var(--encia-clara);color:var(--tinta);font-size:14px;line-height:1.4;text-align:center;padding:9px var(--orilla)}
 
-.barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:32px;height:68px;padding-inline:var(--orilla);background:var(--azul);color:#fff}
-.marca{font:850 25px/1 var(--titulo);letter-spacing:-.03em;text-decoration:none}
+.barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:32px;height:84px;padding-inline:var(--orilla);background:#fff;color:var(--azul)}
+.marca img{display:block;width:auto;height:68px}
 .barra .marca{margin-right:auto}
 .barra nav{display:flex;gap:28px}
 .barra nav a{padding-block:10px;text-decoration:none;font-weight:500}
@@ -42,7 +42,7 @@ h2{font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1.06}
 
 /* Portada: la semana como gráfica */
 .hero{background:var(--azul);color:#fff;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(28px,4vw,64px) var(--orilla) clamp(48px,6vw,88px)}
-.hero :focus-visible,.barra :focus-visible,.pie :focus-visible{outline-color:var(--encia)}
+.hero :focus-visible,.pie :focus-visible{outline-color:var(--encia)}
 .hero .grande{margin-top:24px;max-width:34em;color:#dbe4ff}
 .estado{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:18px}
 .estado::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--encia)}
@@ -66,8 +66,7 @@ summary::after{content:"";flex:none;width:11px;height:11px;margin-right:6px;bord
 details[open] summary::after{transform:rotate(225deg)}
 summary:hover{color:var(--encia-osc)}
 details p{padding-bottom:22px;max-width:36em}
-.nota-demo{margin-top:20px;font-size:15px;color:var(--tinta2)}
-.arcada{position:sticky;top:92px;text-align:center}
+.arcada{position:sticky;top:108px;text-align:center}
 .arcada svg{display:block;width:100%;max-width:460px;height:auto;margin-inline:auto}
 .arcada figcaption{margin-top:8px;font-weight:600}
 .encia{fill:none;stroke:var(--encia);stroke-width:78;stroke-linecap:round}
@@ -101,7 +100,8 @@ iframe{width:100%;height:clamp(320px,36vw,460px);border:0;border-radius:20px;bac
 @media (max-width:860px){
   .hero,.boca,.rejilla{grid-template-columns:1fr}
   .barra nav{display:none}
-  .barra{height:60px}
+  .barra{height:70px}
+  .marca img{height:56px}
   .arcada{position:static;order:-1}
   .arcada svg{max-width:300px}
   .carril{height:210px}
