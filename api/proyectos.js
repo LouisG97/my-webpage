@@ -57,6 +57,18 @@ const GROUPS = [
     ],
   },
   {
+    name: 'Demos para cirujanos plásticos',
+    items: [
+      { title: 'Dr. Antonio Rojas Macedo', text: 'Cirugía de rostro y mama, en Zapopan.', url: '/demos/antonio-rojas/', icon: '/demos/antonio-rojas/img/icono.svg' },
+      { title: 'Dr. Carlos Ramírez', text: 'Cirugía plástica en Guadalajara, con explicación de medidas de implantes.', url: '/demos/carlos-ramirez/', icon: '/demos/carlos-ramirez/img/icono.svg' },
+      { title: 'Dra. Andrea Domínguez', text: 'Cirugía plástica en Guadalajara, con preguntas para llevar a la cita.', url: '/demos/andrea-dominguez/', icon: '/demos/andrea-dominguez/img/icono.svg' },
+      { title: 'Dra. Carmen Contreras', text: 'Contorno corporal, en Zapopan.', url: '/demos/carmen-contreras/', icon: '/demos/carmen-contreras/img/icono.svg' },
+      { title: 'Dra. Claudia Romero', text: 'Contorno corporal y mama, en Zapopan.', url: '/demos/claudia-romero/', icon: '/demos/claudia-romero/img/icono.svg' },
+      { title: 'Dra. Eli Márquez', text: 'Opciones con cirugía y sin cirugía.', url: '/demos/eli-marquez/', icon: '/demos/eli-marquez/img/icono.svg' },
+      { title: 'Dra. Estefanía García', text: 'Cirugía plástica en el Hospital San Javier, Guadalajara.', url: '/demos/estefania-garcia/', icon: '/demos/estefania-garcia/img/icono.svg' },
+    ],
+  },
+  {
     name: 'Versiones viejas y pruebas',
     items: [
       { title: 'Portafolio de pixel art', text: 'Prueba de portafolio.', url: '/index3.html' },
