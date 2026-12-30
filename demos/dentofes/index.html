@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: no debe aparecer en Google. Quitar esta línea solo al publicar en el dominio del cliente. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de sitio para Dentofes | José Luis Gómez</title>
+<meta name="description" content="Propuesta de diseño. No es el sitio oficial de Dentofes.">
+<meta name="theme-color" content="#152a78">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23152a78'/%3E%3Crect x='18' y='14' width='28' height='36' rx='12' fill='%23ffb9b0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Red+Hat+Text:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<p class="propuesta">Propuesta de diseño de <a href="https://joseluisgomez.com.mx/">José Luis Gómez</a>. No es el sitio oficial de Dentofes.</p>
+
+<header class="barra">
+  <a class="marca" href="#contenido">Dentofes</a>
+  <nav aria-label="Principal">
+    <a href="#tratamientos">Tratamientos</a>
+    <a href="#opiniones">Opiniones</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="tel" href="tel:+523332320215">33 3232 0215</a>
+</header>
+
+<main id="contenido">
+  <section class="hero">
+    <div class="hero-texto">
+      <h1>Tu dentista abre también en domingo</h1>
+      <p class="grande">Clínica dental en Italia Providencia, Guadalajara. Atención los siete días para que tu boca esté sana, funcional y estética.</p>
+      <div class="acciones">
+        <a class="boton" href="https://wa.me/message/K7FITGVC3DI4D1" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+        <a class="enlace" href="#opiniones">4.9 en Google, 119 opiniones</a>
+      </div>
+    </div>
+    <div class="semana">
+      <p class="estado" id="estado">Abierto los siete días</p>
+      <!-- Las barras se dibujan en app.js a partir de HORARIO -->
+      <ol class="dias" id="dias" aria-label="Horario de la semana"></ol>
+    </div>
+  </section>
+
+  <section class="tratamientos" id="tratamientos">
+    <div class="ancho">
+      <h2>¿Qué te trae al dentista?</h2>
+      <div class="boca">
+        <div class="opciones" id="opciones">
+          <details name="trat" data-zona="juicio" open>
+            <summary>Me molesta una muela del juicio</summary>
+            <p>Son las últimas de la arcada y a veces no tienen espacio para salir. Se revisa la posición de la muela y se decide si conviene retirarla. Los casos complejos se atienden con apoyo de un maxilofacial.</p>
+          </details>
+          <details name="trat" data-zona="frente">
+            <summary>Quiero mejorar mi sonrisa</summary>
+            <p>Las carillas cubren la cara visible de los dientes de enfrente para corregir forma, tamaño o color. En la valoración se revisa si son la opción adecuada para ti.</p>
+          </details>
+          <details name="trat" data-zona="implante">
+            <summary>Me falta un diente</summary>
+            <p>Un implante reemplaza la raíz y sostiene una corona, sin desgastar los dientes vecinos. Primero se evalúan el hueso y la encía.</p>
+          </details>
+          <details name="trat" data-zona="todos">
+            <summary>Me toca limpieza</summary>
+            <p>Retira el sarro que el cepillo no alcanza y sirve para detectar a tiempo otros problemas.</p>
+          </details>
+          <details name="trat" data-zona="ninguno">
+            <summary>No sé qué necesito</summary>
+            <p>Cuéntanos qué sientes por WhatsApp y agenda una valoración. Ahí se define el tratamiento.</p>
+          </details>
+          <p class="nota-demo">Nota de la propuesta: implantes y limpieza están como ejemplo. La clínica define la lista final.</p>
+        </div>
+        <figure class="arcada">
+          <svg id="arcada" viewBox="0 10 460 345" role="img" aria-label="Dibujo de la arcada dental superior"></svg>
+          <figcaption id="pie">Las muelas del juicio, al fondo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="opiniones" id="opiniones">
+    <div class="ancho rejilla">
+      <div>
+        <p class="cifra">4.9</p>
+        <p class="grande">de 5 en Google, con 119 opiniones</p>
+        <a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Dentofes+Av+de+las+Americas+791+Guadalajara" target="_blank" rel="noopener">Leer las opiniones en Google</a>
+      </div>
+      <div>
+        <h2>De qué hablan los pacientes</h2>
+        <ul class="temas">
+          <li style="--n:21"><span>Calidad</span><b>21</b></li>
+          <li style="--n:19"><span>Tratamiento</span><b>19</b></li>
+          <li style="--n:9"><span>Muelas del juicio</span><b>9</b></li>
+          <li style="--n:5"><span>Comodidad</span><b>5</b></li>
+          <li style="--n:3"><span>Carillas</span><b>3</b></li>
+        </ul>
+        <p class="fuente">Número de opiniones de Google que mencionan cada tema. Consultado en diciembre de 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ubicacion" id="ubicacion">
+    <div class="ancho rejilla">
+      <div>
+        <h2>Av. de las Américas 791</h2>
+        <p class="grande">Italia Providencia, 44656 Guadalajara, Jalisco</p>
+        <dl class="horas">
+          <div><dt>Lunes a viernes</dt><dd>11 a.m. a 8 p.m.</dd></div>
+          <div><dt>Sábado</dt><dd>9 a.m. a 7 p.m.</dd></div>
+          <div><dt>Domingo</dt><dd>9 a.m. a 3 p.m.</dd></div>
+        </dl>
+        <div class="acciones">
+          <a class="boton azul" href="https://www.google.com/maps/dir/?api=1&destination=Dentofes+Av+de+las+Americas+791+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="enlace" href="tel:+523332320215">Llamar al 33 3232 0215</a>
+        </div>
+      </div>
+      <iframe title="Mapa de Dentofes en Av. de las Américas 791" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dentofes+Av.+de+las+Am%C3%A9ricas+791+Guadalajara&hl=es-419&z=16&output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <p class="marca">Dentofes</p>
+    <p><a href="https://www.instagram.com/dentofes_clinic/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="legal">Aquí van el responsable sanitario, la cédula profesional y el aviso de publicidad de COFEPRIS, cuando la clínica los proporcione.</p>
+  </div>
+</footer>
+
+<div class="fija">
+  <a href="tel:+523332320215">Llamar</a>
+  <a class="wa" href="https://wa.me/message/K7FITGVC3DI4D1" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
