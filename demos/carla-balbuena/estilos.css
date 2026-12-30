@@ -1,0 +1,56 @@
+/* Vino y rosa de encía sobre blanco: su especialidad es lo que rodea al diente */
+:root{
+  --vino:#5a1628;--vino2:#7d2239;--rosa:#ffc9c4;
+  --fondo:#fff;--tinta:#25161a;--linea:#e3d5d8;--boton:#5a1628;--boton2:#7d2239;--sobre:#fff;--foco:#b03350;
+  --franja:#ffc9c4;--franja-tinta:#3d0e1b;--radio:6px;
+  --titulo:"Schibsted Grotesk",system-ui,sans-serif;--texto:"Schibsted Grotesk",system-ui,sans-serif;
+}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1}
+h1{font-size:clamp(44px,7.6vw,112px);color:var(--vino)}
+h2{font-size:clamp(34px,4.6vw,64px)}
+h3{font-size:24px;line-height:1.2;letter-spacing:-.015em}
+.nombre{display:grid;line-height:1.25}
+.nombre strong{font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--vino)}
+.nombre span{font-size:15px}
+.hero{padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,96px)}
+.hero>div{margin:clamp(28px,4vw,56px) 0 0 auto;width:min(100%,600px)}
+.estado{margin-top:14px;font-weight:600;color:var(--vino2)}
+.implante{background:var(--vino);color:#fff;--foco:var(--rosa)}
+.implante .ancho{padding-block:clamp(64px,8vw,112px)}
+.proceso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,110px)}
+.proceso figure{position:sticky;top:calc(var(--barra) + 16px);align-self:start;padding-top:32px}
+#corte{width:auto;height:min(66vh,600px);margin-inline:auto;border-radius:12px}
+figcaption{margin-top:14px;text-align:center;font-weight:600;color:var(--rosa)}
+.pasos{padding-block:16vh 20vh}
+.pasos li{padding-block:7vh;opacity:.62;transition:opacity .3s}
+.pasos li.activo{opacity:1}
+.pasos h3{font-size:clamp(30px,3.2vw,44px);letter-spacing:-.03em}
+.pasos p{margin-top:12px;font-size:19px;max-width:40ch}
+/* Estados del dibujo */
+#corte g,#corte path{transition:transform .9s cubic-bezier(.3,.8,.3,1),opacity .5s}
+.tornillo{transform:translateY(-330px);opacity:0}
+.union{opacity:0}.corona{transform:translateY(-240px);opacity:0}
+.hueco{opacity:1}
+#corte:not([data-paso="1"]) .tornillo{transform:none;opacity:1}
+#corte:not([data-paso="1"]) .hueco{opacity:0}
+#corte[data-paso="3"] .union,#corte[data-paso="4"] .union{opacity:1}
+#corte[data-paso="4"] .corona{transform:none;opacity:1}
+.encias{padding-block:clamp(64px,8vw,112px)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px);margin-top:40px}
+.tres p{margin-top:8px}
+.opiniones{background:var(--rosa);color:#3d0e1b}
+.opiniones .ancho{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);padding-block:clamp(56px,7vw,96px)}
+.tresc{margin:16px 0 18px;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.opiniones .acciones{margin-top:12px}
+.pie{background:#2e0913;color:#fff}
+.pie .nombre strong{color:#fff}
+@media (max-width:860px){
+  .tres,.opiniones .ancho{grid-template-columns:minmax(0,1fr)}
+  .proceso{display:block}
+  .proceso figure{top:var(--barra);z-index:2;background:var(--vino);padding-block:14px 10px;margin-top:12px}
+  #corte{height:36vh}
+  .pasos{padding-block:0 6vh}
+  .pasos li{padding-block:5vh}
+  .nombre strong{font-size:18px}.nombre span{font-size:13px}
+  .tel{font-size:15px}
+}

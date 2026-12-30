@@ -1,0 +1,44 @@
+/* Dorado del logo, verde de su sitio actual y de su uniforme, rosa de las flores de su papelería */
+:root{
+  --verde:#0d3f37;--verde2:#176355;--rosa:#fbe6e1;--rosa2:#f3c9c1;--oro:#f0cf7a;
+  --fondo:#fff;--tinta:#16322d;--linea:#cfdcd8;--boton:#0d3f37;--boton2:#176355;--sobre:#fff;--foco:#a36f0a;
+  --franja:#0d3f37;--franja-tinta:#fff;--radio:28px;--barra:112px;
+  --titulo:"Yeseva One",Georgia,serif;--texto:"Nunito Sans",system-ui,sans-serif;
+}
+h1,h2{font-weight:400;line-height:1.05}
+h1{font-size:clamp(42px,5.4vw,78px)}
+h2{font-size:clamp(32px,3.8vw,52px)}
+.barra .marca img{height:96px;width:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(32px,4vw,56px) clamp(64px,8vw,112px)}
+.hero .grande{margin-top:22px;max-width:36ch}
+.hero .estado{margin-top:18px;font-weight:600;color:var(--verde2)}
+.espejo{background:var(--rosa);border-radius:220px 220px 36px 36px;padding:clamp(48px,5vw,72px) clamp(20px,3.4vw,48px) 32px;text-align:center}
+.casos{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.casos button{min-height:44px;padding:8px 18px;border:1.5px solid var(--verde);border-radius:22px;background:none;font-weight:700;cursor:pointer}
+.casos [aria-pressed=true]{background:var(--verde);color:#fff}
+#sonrisa{width:100%;margin-block:20px 12px}
+.control{display:flex;align-items:center;gap:14px;font-weight:700}
+.control input{flex:1;height:44px;accent-color:var(--verde);cursor:pointer}
+#nota{min-height:3.2em;margin-top:6px}
+.espejo .fuente{margin-top:6px}
+.tratamientos{scroll-margin-top:32px;padding-block:0 clamp(64px,8vw,112px)}
+.tratamientos dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6vw,88px);margin-top:36px}
+.tratamientos dl div{padding:24px 0;border-top:1px solid var(--linea)}
+.tratamientos dt{font:400 25px/1.2 var(--titulo)}
+.tratamientos dd{margin-top:8px;max-width:52ch}
+.pacientes{background:var(--verde);color:#fff;--foco:var(--oro)}
+.pacientes .ancho{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(32px,7vw,110px);align-items:center;padding-block:clamp(64px,8vw,112px)}
+.palabras{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 30px;margin:28px 0 24px;font-family:var(--titulo);color:var(--oro)}
+.palabras li{font-size:max(23px,calc(clamp(56px,7.4vw,104px)*var(--t)));line-height:1.15}
+.palabras small{font:700 15px var(--texto);color:#fff;vertical-align:super}
+.pacientes .enlace{margin-top:8px}
+.pie{background:#082b26;color:#fff}
+.pie img{height:110px;width:auto}
+@media (max-width:860px){
+  :root{--barra:84px}
+  .barra .marca img{height:74px}
+  .hero,.pacientes .ancho,.tratamientos dl{grid-template-columns:minmax(0,1fr)}
+  .espejo{border-radius:140px 140px 28px 28px}
+  .casos{flex-wrap:nowrap}.casos button{padding-inline:12px}
+  .pacientes img{width:110px;height:auto}
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: no debe aparecer en Google. Quitar esta línea solo al publicar en el dominio del cliente. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de sitio para la Dra. Kenia Barrera | José Luis Gómez</title>
+<meta name="description" content="Propuesta de diseño. No es el sitio oficial de la Dra. Kenia Barrera.">
+<meta name="theme-color" content="#d8f4f3">
+<link rel="icon" type="image/svg+xml" href="/demos/kenia-barrera/img/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="/demos/comun/base.css">
+<link rel="stylesheet" href="/demos/kenia-barrera/estilos.css">
+</head>
+<body data-horario="[[9,20],[9,20],[9,20],[9,20],[9,20],[9,20],[9,20]]">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="propuesta">Propuesta de diseño de <a href="https://joseluisgomez.com.mx/">José Luis Gómez</a>. No es el sitio oficial de la Dra. Kenia Barrera.</p>
+
+<header class="barra">
+  <a class="marca" href="#contenido"><img src="/demos/kenia-barrera/img/firma.svg" alt="Dra. Kenia Barrera" width="2670" height="456"></a>
+  <nav aria-label="Principal">
+    <a href="#limpieza">Limpieza</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="tel" href="tel:+523336775225">33 3677 5225</a>
+</header>
+
+<main id="contenido">
+  <section class="hero">
+    <div class="ancho">
+      <div class="hero-texto">
+        <h1>Si tu encía sangra, te está avisando</h1>
+        <p class="grande">La Dra. Kenia Barrera es especialista en periodoncia e implantes: cuida la encía y el hueso que sostienen tus dientes. Atiende en Prados Providencia, Guadalajara.</p>
+        <div class="acciones">
+          <a class="boton" href="https://www.instagram.com/perio.keniabarrera/" target="_blank" rel="noopener">Agendar por Instagram</a>
+          <a class="enlace" href="#opiniones">5.0 en Google, 40 opiniones</a>
+        </div>
+        <p class="estado"></p>
+      </div>
+      <div class="sonda">
+        <svg id="encia" viewBox="0 0 440 470" role="img" aria-label="Corte de un diente con su encía y su hueso"></svg>
+        <div class="lectura">
+          <p><output id="mm" for="nivel">2</output> mm</p>
+          <div aria-live="polite"><h2 id="titulo-mm">Encía sana</h2><p id="texto-mm"></p></div>
+          <label for="nivel">Mueve la profundidad entre encía y diente</label>
+          <input id="nivel" type="range" min="1" max="8" step="1" value="2">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="limpieza" id="limpieza">
+    <div class="ancho">
+      <div>
+        <h2>Limpieza con aire, agua y polvo fino</h2>
+        <p class="grande">El consultorio trabaja con Airflow y Perioflow, de EMS. El chorro retira la placa y las manchas de forma mínimamente invasiva.</p>
+        <dl>
+          <div><dt>Airflow</dt><dd>Limpia la superficie del diente y el borde de la encía.</dd></div>
+          <div><dt>Perioflow</dt><dd>Llega debajo de la encía, donde el cepillo y el hilo no alcanzan.</dd></div>
+        </dl>
+      </div>
+      <canvas id="chorro" width="640" height="520" role="img" aria-label="Animación de un chorro de aire, agua y polvo que limpia un diente"></canvas>
+    </div>
+  </section>
+
+  <section class="servicios ancho" id="servicios">
+    <h2>Con qué te puede ayudar</h2>
+    <ul>
+      <li><h3>Encías que sangran o se inflaman</h3><p>Se mide cada diente, como en el dibujo de arriba, y se define el tratamiento.</p></li>
+      <li><h3>Dientes flojos o encía que se retrae</h3><p>Se revisa cuánto hueso los sostiene y cómo conservarlos.</p></li>
+      <li><h3>Un diente que falta</h3><p>Un implante reemplaza la raíz y sostiene la corona.</p></li>
+      <li><h3>Mantenimiento</h3><p>Limpiezas periódicas para que el problema no regrese.</p></li>
+    </ul>
+  </section>
+
+  <section class="opiniones ancho" id="opiniones">
+    <h2>40 opiniones, 5.0 de calificación</h2>
+    <div class="puntos" aria-hidden="true"></div>
+    <p class="grande">Los pacientes hablan de su trabajo, la higiene del consultorio, la claridad con que explica y el seguimiento al tratamiento.</p>
+    <p class="fuente">Cada punto es una opinión en Google. Consultado en diciembre de 2026.</p>
+    <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Dra+Kenia+Barrera+Periodoncia+e+Implantologia+Guadalajara" target="_blank" rel="noopener">Leer las opiniones en Google</a>
+  </section>
+
+  <section class="lugar ancho" id="ubicacion">
+    <div>
+      <h2>José María Vigil 2557</h2>
+      <p class="grande">Prados Providencia, 44670 Guadalajara, Jalisco</p>
+      <dl class="horas">
+        <div data-dias="0,1,2,3,4"><dt>Lunes a viernes</dt><dd>9 a.m. a 8 p.m.</dd></div>
+        <div data-dias="5"><dt>Sábado</dt><dd>9 a.m. a 8 p.m.</dd></div>
+        <div data-dias="6"><dt>Domingo</dt><dd>9 a.m. a 8 p.m.</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dra+Kenia+Barrera+Periodoncia+e+Implantologia+Jose+Maria+Vigil+2557+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="enlace" href="tel:+523336775225">Llamar al 33 3677 5225</a>
+      </div>
+    </div>
+    <iframe title="Mapa del consultorio en José María Vigil 2557" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dra.+Kenia+Barrera+Periodoncia+e+Implantolog%C3%ADa+Guadalajara&amp;hl=es-419&amp;z=16&amp;output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <img src="/demos/kenia-barrera/img/firma-clara.svg" alt="Dra. Kenia Barrera" width="2670" height="456">
+    <a href="https://www.instagram.com/perio.keniabarrera/" target="_blank" rel="noopener">Instagram</a>
+    <p class="legal">Aquí van las cédulas profesionales, el responsable sanitario y el aviso de publicidad de COFEPRIS, cuando el consultorio los proporcione.</p>
+  </div>
+</footer>
+<!-- El enlace de WhatsApp que aparece en Google está vencido. Al confirmar el número, ponerlo aquí y en la portada. -->
+<div class="fija">
+  <a href="tel:+523336775225">Llamar</a>
+  <a href="https://www.instagram.com/perio.keniabarrera/" target="_blank" rel="noopener">Instagram</a>
+</div>
+<script src="/demos/comun/base.js"></script>
+<script src="/demos/kenia-barrera/app.js"></script>
+</body>
+</html>
