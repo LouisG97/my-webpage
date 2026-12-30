@@ -3,7 +3,7 @@
 // Variable de entorno en Vercel (la pone el dueño, nunca va en el código):
 //   PROYECTOS_PASSWORD  contraseña de la página
 // Ojo: el repo es público. No pongas aquí claves, datos de clientes ni notas privadas.
-// Para agregar un proyecto, copia un renglón de GROUPS. `image` y `status` son opcionales.
+// Para agregar un proyecto, copia un renglón de GROUPS. `image` (captura), `icon` (logo) y `status` son opcionales.
 const crypto = require('crypto');
 
 const GROUPS = [
@@ -32,6 +32,28 @@ const GROUPS = [
       { title: 'Ecos de Apolo', text: 'Compañía de teatro musical.', url: 'https://ecosdeapolo.com/', image: '/img/proyectos/ecosdeapolo.jpg' },
       { title: 'Mar Guardado', text: 'Portafolio de actriz y bailarina.', url: 'https://mar-guardado.vercel.app/', image: '/img/proyectos/marguardado.jpg' },
       { title: 'Mantenimiento FAC', text: 'Servicios de mantenimiento. El enlace abre el código en GitHub.', url: 'https://github.com/LouisG97/fac', image: '/img/proyectos/fac.jpg', status: 'Fuera de línea' },
+    ],
+  },
+  {
+    name: 'Demos para consultorios dentales',
+    items: [
+      { title: 'Dentofes', text: 'Consultorio dental en Guadalajara, abierto también en domingo.', url: '/demos/dentofes/', icon: '/demos/dentofes/img/icono.svg' },
+      { title: 'Dental Implant Studio', text: 'Implantes y coronas con escaneo en 3D.', url: '/demos/dental-implant-studio/', icon: '/demos/dental-implant-studio/img/icono.svg' },
+      { title: 'Dra. Carla Balbuena', text: 'Consultorio dental en Guadalajara.', url: '/demos/carla-balbuena/', icon: '/demos/carla-balbuena/img/icono.svg' },
+      { title: 'Dra. Kenia Barrera', text: 'Salud de las encías.', url: '/demos/kenia-barrera/', icon: '/demos/kenia-barrera/img/icono.svg' },
+      { title: 'Dra. Luly Mata', text: 'Diseño de sonrisa.', url: '/demos/luly-mata/', icon: '/demos/luly-mata/img/icono.svg' },
+      { title: 'Dra. Vanessa Romero', text: 'Carillas dentales.', url: '/demos/vanessa-romero/', icon: '/demos/vanessa-romero/img/icono.svg' },
+    ],
+  },
+  {
+    name: 'Demos para veterinarias',
+    items: [
+      { title: 'Centro Veterinario Valles', text: 'Cáncer en perros y gatos, en Zapopan.', url: '/demos/centro-veterinario-valles/', icon: '/demos/centro-veterinario-valles/img/icono.svg' },
+      { title: 'Clínica Veterinaria Ghene', text: 'Consulta y estética desde 1990.', url: '/demos/veterinaria-ghene/', icon: '/demos/veterinaria-ghene/img/icono.svg' },
+      { title: 'Dogtor Care', text: 'Hospital 24 horas para perros y gatos.', url: '/demos/dogtor-care/', icon: '/demos/dogtor-care/img/icono.svg' },
+      { title: 'Happy Animals Veterinary', text: 'Hospital 24 horas, también para exóticos.', url: '/demos/happy-animals/', icon: '/demos/happy-animals/img/icono.svg' },
+      { title: 'Hospital Veterinario Arboledas', text: 'Hospital 24 horas con tomografía y resonancia.', url: '/demos/hospital-arboledas/', icon: '/demos/hospital-arboledas/img/icono.svg' },
+      { title: 'Hospital Veterinario La Granja', text: 'Hospital de pequeñas especies con electrocardiograma.', url: '/demos/la-granja/', icon: '/demos/la-granja/img/icono.svg' },
     ],
   },
   {

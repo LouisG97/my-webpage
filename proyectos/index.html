@@ -51,6 +51,7 @@
   li a:focus-visible{outline-offset:-3px;border-radius:16px}
   .thumb{flex:none;width:72px;height:48px;border-radius:8px;background:var(--chip);color:var(--ink-2);display:grid;place-items:center;font-weight:600;overflow:hidden}
   .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .thumb .icon{width:36px;height:36px;object-fit:contain;border-radius:8px}
   li a:hover .thumb{background:var(--bg)}
   .info{flex:1;min-width:0}
   .name{font-weight:600}
@@ -99,11 +100,12 @@
     a.href = url.href;
     a.target = '_blank';
     a.rel = 'noopener';
-    const thumb = el('span', 'thumb', p.image ? '' : p.title[0]);
+    const thumb = el('span', 'thumb', p.image || p.icon ? '' : p.title[0]);
     thumb.setAttribute('aria-hidden', 'true');
-    if (p.image) {
+    if (p.image || p.icon) {
       const img = el('img');
-      img.src = p.image; img.alt = ''; img.loading = 'lazy';
+      img.src = p.image || p.icon; img.alt = ''; img.loading = 'lazy';
+      if (!p.image) img.className = 'icon';
       thumb.append(img);
     }
     const info = el('span', 'info');
