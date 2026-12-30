@@ -1,0 +1,59 @@
+/* Rosa y terracota de su logo, con letra de libro como su nombre */
+:root{
+  --rosa:#eedcd6;--barro:#a5624f;--vino:#4b221f;--durazno:#f3b79c;
+  --fondo:#eedcd6;--tinta:#4b221f;--linea:#d3b2a8;--boton:#4b221f;--boton2:#6e3a34;--sobre:#fff;--foco:#7a2f22;
+  --franja:#4b221f;--franja-tinta:#fff;--radio:28px;
+  --titulo:"Libre Baskerville",Georgia,serif;--texto:Figtree,system-ui,sans-serif;
+}
+h1,h2{font-weight:400;line-height:1.14;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5vw,78px)}
+h2{font-size:clamp(30px,3.5vw,52px)}
+h3{font-size:clamp(20px,1.8vw,25px);font-weight:400;line-height:1.3}
+.barra .marca{display:flex;align-items:center;gap:14px}
+.barra .mono{height:50px;width:auto}
+.nombre{height:19px;width:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(24px,3vw,48px) clamp(48px,6vw,88px)}
+.hero i{color:var(--barro)}
+.hero .grande{margin-top:28px;max-width:42ch}
+.estado{margin-top:22px;font-weight:600}
+.flor{width:min(100%,580px);margin-inline:auto;overflow:visible}
+.flor path{fill:var(--barro);fill-opacity:.17;stroke:var(--barro);stroke-width:1.4;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.fechas{background:var(--barro);color:#fff;--foco:#fff;--linea:rgb(255 255 255/.4)}
+.fechas .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);padding-block:clamp(56px,8vw,112px)}
+.pide .grande{margin-top:18px}
+.pide label{display:grid;gap:10px;margin:30px 0 4px;font-weight:600}
+.pide input{width:100%;max-width:330px;min-height:62px;padding:10px 20px;background:#fff;color:var(--vino);border:0;border-radius:16px;font-size:21px;font-weight:600}
+#plan{position:relative}
+#plan li{position:relative;display:grid;grid-template-columns:minmax(0,11.5ch) minmax(0,1fr);gap:6px 22px;padding:0 0 30px 38px}
+#plan li::before{content:"";position:absolute;left:0;top:7px;width:17px;height:17px;border-radius:50%;background:var(--durazno)}
+#plan li::after{content:"";position:absolute;left:8px;top:30px;bottom:-1px;width:1px;background:var(--linea)}
+#plan li:last-of-type::after{display:none}
+#plan li:last-of-type::before{background:#fff;box-shadow:0 0 0 6px rgb(255 255 255/.3)}
+#plan time{font-weight:700;font-size:19px}
+#plan b{display:block;font:400 clamp(20px,1.8vw,25px)/1.3 var(--titulo)}
+.fechas .fuente{opacity:1}
+.proc{padding-block:clamp(56px,8vw,112px)}
+.proc>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px);margin-top:28px}
+.proc>div>div{padding:26px 0;border-top:1px solid var(--barro)}
+.proc p{margin-top:10px;max-width:46ch}
+.dudas{background:#fff7f3}
+.dudas .ancho{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);padding-block:clamp(56px,8vw,112px)}
+details{border-bottom:1px solid var(--linea)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:14px 0;font:400 clamp(18px,1.6vw,22px)/1.4 var(--titulo);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 32px/1 var(--texto);color:var(--barro)}
+[open] summary::after{content:"\2013"}
+details p{padding:0 0 24px;max-width:60ch}
+.dudas .fuente{margin-top:20px}
+.pie{background:var(--vino);color:#fff}
+.pie .nombre{height:21px}
+@media (max-width:860px){
+  .barra{gap:10px}.barra .marca{gap:9px}.barra .mono{height:38px}.barra .nombre{height:12px}.barra .tel{font-size:15px}
+  .hero,.fechas .ancho,.proc>div,.dudas .ancho{grid-template-columns:minmax(0,1fr)}
+  .flor{width:78%}
+  #plan li{grid-template-columns:minmax(0,1fr)}
+  .pie .nombre{height:17px}
+}
+.barra .marca{display:flex;align-items:center;min-height:44px}.barra .marca,.barra nav a{white-space:nowrap}
+@media (max-width:1140px){.barra nav{display:none}}
+@media (max-width:860px){.barra .tel{display:none}.barra .nombre{height:16px}}

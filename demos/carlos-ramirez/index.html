@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: no debe aparecer en Google. Quitar esta línea solo al publicar en el dominio del cliente. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de sitio para el Dr. Carlos Ramírez | José Luis Gómez</title>
+<meta name="description" content="Propuesta de diseño. No es el sitio oficial del Dr. Carlos Ramírez.">
+<meta name="theme-color" content="#12263f">
+<link rel="icon" type="image/svg+xml" href="/demos/carlos-ramirez/img/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&amp;display=swap">
+<link rel="stylesheet" href="/demos/comun/base.css">
+<link rel="stylesheet" href="/demos/carlos-ramirez/estilos.css">
+</head>
+<body data-horario="[[10,19.5],[10,19.5],[10,19.5],[10,19.5],[10,19.5],[10,12],null]">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="propuesta">Propuesta de diseño de <a href="https://joseluisgomez.com.mx/">José Luis Gómez</a>. No es el sitio oficial del Dr. Carlos Ramírez.</p>
+
+<header class="barra">
+  <a class="marca" href="#contenido"><img src="/demos/carlos-ramirez/img/logo-claro.svg" alt="CR, cirugía plástica" width="1607" height="1451"><span>Dr. Carlos Ramírez</span></a>
+  <nav aria-label="Principal">
+    <a href="#volumen">Medidas</a>
+    <a href="#valoracion">Valoración</a>
+    <a href="#doctor">El doctor</a>
+    <a href="#ubicacion">Consultorio</a>
+  </nav>
+  <a class="tel" href="tel:+523335986921">33 3598 6921</a>
+</header>
+
+<main id="contenido">
+  <section class="hero">
+    <div class="ancho">
+      <h1>La mejor cirugía plástica es la que no se nota</h1>
+      <div>
+        <p class="grande">Es la idea con la que trabaja el Dr. Carlos Alberto Ramírez Gutiérrez, cirujano plástico certificado en Guadalajara.</p>
+        <div class="acciones">
+          <a class="boton" href="tel:+523335986921">Llamar para una valoración</a>
+          <a class="enlace" href="#volumen">Entender las medidas</a>
+        </div>
+        <p class="estado"></p>
+      </div>
+    </div>
+    <img class="silueta" src="/demos/carlos-ramirez/img/silueta.svg" alt="" width="275" height="1451">
+  </section>
+
+  <section class="volumen" id="volumen">
+    <div class="ancho">
+      <div class="intro">
+        <h2>¿Por qué no basta con decir «quiero 300»?</h2>
+        <p class="grande">Los mililitros solo dicen cuánto cabe en un implante. El doctor parte del ancho de tu pecho, porque con el mismo volumen una base más angosta sobresale más.</p>
+        <label for="base">Ancho de la base <output id="base-n"></output><input id="base" type="range" min="10" max="14" step="0.1" value="12"></label>
+        <label for="ml">Volumen <output id="ml-n"></output><input id="ml" type="range" min="180" max="450" step="5" value="300"></label>
+      </div>
+      <figure>
+        <svg id="corte" viewBox="0 0 700 460" role="img" aria-label="Implante visto de lado, con su base y su proyección"></svg>
+        <figcaption class="fuente">Cálculo geométrico simplificado de media elipse, solo para entender la relación entre medidas. No sirve para elegir un implante.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="valoracion ancho" id="valoracion">
+    <h2>Qué pasa en la valoración</h2>
+    <ul>
+      <li><h3>Te mide</h3><p>El ancho del seno y la calidad de la piel definen qué opciones son posibles para ti.</p></li>
+      <li><h3>Te explica</h3><p>Ves la diferencia entre bases, perfiles y volúmenes con implantes en la mano.</p></li>
+      <li><h3>Resuelves dudas</h3><p>Anestesia, dolor, reposo y revisiones, antes de decidir cualquier cosa.</p></li>
+    </ul>
+    <p class="fuente">Texto de ejemplo. Antes de publicarse lo revisa el doctor.</p>
+  </section>
+
+  <section class="doctor" id="doctor">
+    <div class="ancho">
+      <div>
+        <h2>Certificado 1448</h2>
+        <p class="grande">Lo otorga el Consejo Mexicano de Cirugía Plástica, Estética y Reconstructiva. Se renovó en 2023 y la siguiente renovación es en 2028.</p>
+        <a class="enlace" href="https://directoriocirugiaplastica.mx/doctor/1448/" target="_blank" rel="noopener">Comprobarlo en el directorio</a>
+        <p class="grande">Se formó como cirujano plástico en el Instituto Jalisciense de Cirugía Reconstructiva Dr. José Guerrerosantos.</p>
+      </div>
+      <div class="nota"><p>4.9</p><p class="grande">en Google, con 51 opiniones. Una persona cuenta que perdió el miedo desde el primer momento y que el doctor siempre está al pendiente.</p><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=DR.+CARLOS+RAM%C3%8DREZ+Av.+Miguel+Hidalgo+y+Costilla+2316+Guadalajara" target="_blank" rel="noopener">Leer las opiniones</a></div>
+    </div>
+  </section>
+
+  <section class="lugar ancho" id="ubicacion">
+    <div>
+      <h2>Av. Hidalgo 2316</h2>
+      <p class="grande">Entre Juana de Arco y Napoleón, Vallarta Norte, 44690 Guadalajara, Jalisco</p>
+      <dl class="horas">
+        <div data-dias="0,1,2,3,4"><dt>Lunes a viernes</dt><dd>10 a.m. a 7:30 p.m.</dd></div>
+        <div data-dias="5"><dt>Sábado</dt><dd>10 a.m. a 12 p.m.</dd></div>
+        <div data-dias="6"><dt>Domingo</dt><dd>Cerrado</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=DR.+CARLOS+RAM%C3%8DREZ+Av.+Miguel+Hidalgo+y+Costilla+2316+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="enlace" href="tel:+523335986921">Llamar al 33 3598 6921</a>
+      </div>
+    </div>
+    <iframe title="Mapa de Dr. Carlos Ramírez" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=DR.+CARLOS+RAM%C3%8DREZ+Av.+Miguel+Hidalgo+y+Costilla+2316+Guadalajara&amp;hl=es-419&amp;z=16&amp;output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <img src="/demos/carlos-ramirez/img/logo-claro.svg" alt="CR, cirugía plástica" width="1607" height="1451">
+    <a href="https://www.instagram.com/carlosramirezplastic/" target="_blank" rel="noopener">Instagram</a>
+    <p class="legal">Aquí van las cédulas profesionales, el aviso de COFEPRIS y el aviso de privacidad, cuando el doctor los proporcione.</p>
+  </div>
+</footer>
+<div class="fija">
+  <a href="tel:+523335986921">Llamar</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=DR.+CARLOS+RAM%C3%8DREZ+Av.+Miguel+Hidalgo+y+Costilla+2316+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+</div>
+<script src="/demos/comun/base.js"></script>
+<script src="/demos/carlos-ramirez/app.js"></script>
+</body>
+</html>

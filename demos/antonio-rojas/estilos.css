@@ -1,0 +1,52 @@
+/* Coral y azul petróleo de su sello; las cuatro aspas de su logo giran en la portada */
+:root{
+  --coral:#ef5f63;--agua:#8fc4d0;--petroleo:#17303f;--claro:#dceef1;
+  --fondo:#fff;--tinta:#17303f;--linea:#b9d3da;--boton:#17303f;--boton2:#29506a;--sobre:#fff;--foco:#0f6f86;
+  --franja:#17303f;--franja-tinta:#fff;--radio:0 18px 18px 18px;
+  --titulo:Urbanist,system-ui,sans-serif;--texto:Urbanist,system-ui,sans-serif;
+}
+body{font-size:18px;font-weight:500}
+h1,h2{font-weight:700;line-height:1;letter-spacing:-.035em}
+h1{font-size:clamp(50px,8.4vw,136px);max-width:10ch}
+h2{font-size:clamp(35px,4.4vw,68px)}
+.barra .marca img{height:50px;width:auto}
+.hero{position:relative;background:var(--agua);overflow:hidden}
+.hero .ancho{position:relative;z-index:1;padding-block:clamp(44px,6vw,84px)}
+.hero .grande{margin-top:30px;max-width:44ch;font-size:clamp(19px,1.6vw,23px)}
+.estado{margin-top:22px;font-weight:700}
+.aspas{position:absolute;right:-6%;top:50%;width:min(56vw,860px);translate:0 -50%;animation:gira 60s linear infinite;transform-origin:50% 50%}
+@keyframes gira{to{transform:rotate(1turn)}}
+.proporcion .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:clamp(56px,7vw,104px)}
+#cara{width:min(100%,480px);margin-inline:auto}
+#cara .linea{fill:none;stroke:var(--tinta);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#cara circle{fill:var(--tinta)}
+#cara rect:nth-child(1){fill:#dceef1}#cara rect:nth-child(2){fill:#fbd5d5}#cara rect:nth-child(3){fill:#bfe0e6}
+#reglas line{stroke:var(--coral);stroke-width:2;stroke-dasharray:7 6}
+.proporcion .grande{margin:20px 0 26px}
+.proporcion label{display:grid;gap:2px;margin-top:10px;font-weight:700}
+.proporcion input{width:100%;height:46px;accent-color:var(--coral);cursor:pointer}
+#tercios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+#tercios dt{font-size:16px}
+#tercios dd{font-weight:700;font-size:clamp(34px,3.6vw,54px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.areas{display:grid;grid-template-columns:1fr 1fr;background:var(--petroleo);color:#fff}
+.areas>div{padding:clamp(44px,6vw,92px) var(--orilla)}
+.areas li{padding:13px 0;border-bottom:1px solid rgb(23 48 63/.35);font-size:clamp(20px,1.8vw,25px);font-weight:600}
+.areas ul{margin-top:22px}
+.rostro{background:var(--coral);color:#17181c;padding-right:clamp(24px,4vw,64px)!important}
+.mama{background:var(--claro);color:var(--petroleo);padding-left:clamp(24px,4vw,64px)!important}
+.areas>p{grid-column:1/-1;padding-block:22px}
+.doctor{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.7fr);gap:32px clamp(28px,5vw,72px);padding-block:clamp(56px,8vw,112px)}
+.doctor .grande+.grande{margin-top:16px}
+.nota p:first-child{font-weight:800;font-size:clamp(76px,9vw,140px);line-height:.85;letter-spacing:-.06em;color:var(--coral);margin-bottom:16px}
+.lugar iframe{border-radius:18px}
+.pie{background:var(--petroleo);color:#fff}
+.pie img{height:58px;width:auto}
+@media (max-width:860px){
+  .barra .marca img{height:33px}.barra{gap:12px}.barra .tel{font-size:15px}
+  .proporcion .ancho,.areas,.doctor{grid-template-columns:minmax(0,1fr)}
+  .areas>div{padding-inline:var(--orilla)!important}
+  .aspas{width:110vw;right:-55vw;top:auto;bottom:-46vw;translate:none;opacity:.5}
+  #cara{width:min(78%,340px)}
+}
+.aspas polygon{fill:var(--coral);stroke:var(--coral);stroke-width:20;stroke-linejoin:round}
+.barra .marca{display:flex;align-items:center;min-height:44px}.barra .marca,.barra nav a{white-space:nowrap}

@@ -1,0 +1,49 @@
+/* Negro, línea blanca y pluma dorada de su logo; el rosa es el de la orquídea del cuadro de su consultorio */
+:root{
+  --negro:#0a0a0a;--oro:#d6a53a;--rosa:#e9447f;--rosa2:#f7c3d5;
+  --fondo:#0a0a0a;--tinta:#fff;--linea:#3a3a3a;--boton:#d6a53a;--boton2:#ecc264;--sobre:#0a0a0a;--foco:#fff;
+  --franja:#d6a53a;--franja-tinta:#0a0a0a;--radio:2px;
+  --titulo:Marcellus,Georgia,serif;--texto:Mulish,system-ui,sans-serif;
+}
+h1,h2{font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,6vw,94px);letter-spacing:-.01em}
+h2{font-size:clamp(33px,4vw,60px)}
+.barra .marca img{height:70px;width:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:24px 48px}
+.hero .grande{margin-top:28px;max-width:42ch}
+.estado{margin-top:22px;font-weight:700;color:var(--oro)}
+.figura{height:min(760px,calc(100svh - 170px));width:auto;margin-inline:auto}
+.figura{animation:traza 2.6s cubic-bezier(.4,0,.2,1) both}
+@keyframes traza{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.trazo{background:var(--rosa2);color:var(--negro);--foco:#0a0a0a}
+.trazo .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(56px,7vw,100px)}
+.trazo .grande{margin:20px 0 26px}
+.trazo button{min-height:52px;padding:10px 24px;background:none;border:2px solid var(--negro);border-radius:2px;font-weight:700;cursor:pointer}
+.trazo button:hover{background:var(--negro);color:#fff}
+#papel{width:100%;height:clamp(340px,42vw,560px);background:var(--negro);touch-action:none;cursor:crosshair}
+.proc{padding-block:clamp(56px,8vw,112px)}
+.modo{display:inline-flex;margin:30px 0 12px;border:1px solid var(--oro)}
+.modo button{min-height:56px;padding:10px clamp(18px,3vw,36px);background:none;border:0;font-weight:700;cursor:pointer}
+.modo [aria-pressed=true]{background:var(--oro);color:var(--negro)}
+#opciones li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 48px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--linea)}
+#opciones b{font:400 clamp(25px,2.8vw,40px)/1.15 var(--titulo)}
+.proc .fuente{margin-top:22px}
+.doctora{background:var(--rosa);color:var(--negro);--foco:#0a0a0a}
+.doctora .ancho{padding-block:clamp(56px,8vw,104px)}
+.doctora dl{margin:32px 0}
+.doctora dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px 40px;align-items:baseline;padding:16px 0;border-top:1px solid var(--negro)}
+.doctora dt{font:400 clamp(32px,4.4vw,64px)/1.05 var(--titulo)}
+.doctora dd{font-size:19px;font-weight:600}
+.lugar{--linea:#3a3a3a}
+.pie{border-top:1px solid var(--linea)}
+.pie img{height:104px;width:auto}
+@media (max-width:860px){
+  .barra .marca img{height:56px}
+  .hero,.trazo .ancho{grid-template-columns:minmax(0,1fr)}
+  .hero{position:relative;padding-block:32px 48px}
+  .figura{height:360px}
+  #opciones li,.doctora dl div{grid-template-columns:minmax(0,1fr)}
+  .modo{display:flex}.modo button{flex:1;padding-inline:8px}
+}
+@media (prefers-reduced-motion:reduce){.figura{animation:none}}
+.barra .marca{display:flex;align-items:center;min-height:44px}.barra .marca,.barra nav a{white-space:nowrap}

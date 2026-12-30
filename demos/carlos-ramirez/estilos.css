@@ -1,0 +1,49 @@
+/* Azul noche y celeste de su logo, con la silueta que lo acompaña */
+:root{
+  --noche:#12263f;--cielo:#7fc4f0;--azul:#2272b0;--hielo:#e4f0f8;
+  --fondo:#fff;--tinta:#12263f;--linea:#c2d5e4;--boton:#7fc4f0;--boton2:#a7d9f8;--sobre:#12263f;--foco:#2272b0;
+  --franja:#7fc4f0;--franja-tinta:#12263f;--radio:4px;--barra-fondo:#12263f;
+  --titulo:Archivo,system-ui,sans-serif;--texto:Archivo,system-ui,sans-serif;
+}
+h1,h2{font-stretch:116%;font-weight:650;line-height:1.03;letter-spacing:-.03em}
+h1{font-size:clamp(40px,5.9vw,94px);max-width:13ch}
+h2{font-size:clamp(31px,3.6vw,56px)}
+h3{font-size:clamp(22px,2vw,29px);font-stretch:112%;font-weight:650}
+.barra{color:#fff;--foco:#7fc4f0}
+.barra .marca{display:flex;align-items:center;gap:16px;font-weight:600;font-size:19px}
+.barra .marca img{height:56px;width:auto}
+.hero{position:relative;overflow:hidden;background:var(--noche);color:#fff;--foco:#7fc4f0}
+.hero .ancho{position:relative;z-index:1;display:grid;align-content:center;min-height:min(720px,calc(100svh - 130px));padding-block:48px}
+.hero .grande{margin-top:28px;max-width:44ch}
+.estado{margin-top:22px;font-weight:600;color:var(--cielo)}
+.silueta{position:absolute;right:max(4vw,calc((100vw - 1240px)/2));top:4%;height:92%;width:auto;fill:var(--cielo)}
+.volumen{background:var(--hielo)}
+.volumen .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(56px,7vw,104px)}
+.volumen .grande{margin:20px 0 22px}
+.volumen label{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin-top:12px;font-weight:600}
+.volumen output{font-weight:700;font-size:25px;font-variant-numeric:tabular-nums}
+.volumen input{grid-column:1/-1;width:100%;height:46px;accent-color:var(--azul);cursor:pointer}
+#corte{width:100%;background:#fff}
+#corte .pared{fill:#cfe2ef}#corte .cuerpo{fill:var(--cielo);stroke:var(--noche);stroke-width:3}
+#corte .ref{fill:none;stroke:var(--azul);stroke-width:2;stroke-dasharray:6 6}
+#corte .cota{stroke:var(--noche);stroke-width:2}
+#corte text{font:600 21px Archivo,sans-serif;fill:var(--noche)}
+figcaption{margin-top:12px}
+.valoracion{padding-block:clamp(56px,8vw,112px)}
+.valoracion ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin:36px 0 28px}
+.valoracion li{border-top:4px solid var(--cielo);padding-top:18px}
+.valoracion li p{margin-top:8px}
+.doctor{background:var(--azul);color:#fff;--foco:#fff}
+.doctor .ancho{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding-block:clamp(56px,8vw,104px)}
+.doctor .grande{margin-top:18px}
+.nota p:first-child{font-stretch:125%;font-weight:700;font-size:clamp(88px,11vw,170px);line-height:.8;letter-spacing:-.06em}
+.pie{background:var(--noche);color:#fff}
+.pie img{height:92px;width:auto}
+@media (max-width:860px){
+  .barra .marca{gap:10px;font-size:0}.barra .marca img{height:50px}
+  .volumen .ancho,.valoracion ul,.doctor .ancho{grid-template-columns:minmax(0,1fr)}
+  .hero .ancho{min-height:0;padding-block:44px 52px}
+  .silueta{right:-14px;opacity:.28}
+}
+.barra .marca{display:flex;align-items:center;min-height:44px}.barra .marca,.barra nav a{white-space:nowrap}
+@media (max-width:1000px){.barra nav{display:none}}

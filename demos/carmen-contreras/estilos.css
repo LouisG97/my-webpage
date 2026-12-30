@@ -1,0 +1,55 @@
+/* Papel gris y azul pálido de sus publicaciones, titulares de periódico como su "Edición especial" */
+:root{
+  --papel:#e9ecf1;--azul:#bcd0e3;--tinta1:#16202a;
+  --fondo:#e9ecf1;--tinta:#16202a;--linea:#aab6c3;--boton:#16202a;--boton2:#2e4256;--sobre:#fff;--foco:#2f6fa8;
+  --franja:#16202a;--franja-tinta:#fff;--radio:0px;
+  --titulo:"Bodoni Moda",Georgia,serif;--texto:"Instrument Sans",system-ui,sans-serif;
+}
+h1,h2{font-weight:500;line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(46px,7.4vw,118px);max-width:9.5ch}
+h2{font-size:clamp(36px,4.6vw,68px)}
+h3{font-size:clamp(20px,1.7vw,24px);font-weight:600;line-height:1.25}
+.barra{border-bottom:1px solid var(--tinta)}
+.barra .marca{display:flex;align-items:center;gap:14px;font:500 22px/1 var(--titulo)}
+.barra .marca img{height:36px;width:auto}
+.hero{position:relative;overflow:hidden;min-height:min(780px,calc(100svh - 130px));display:grid;align-items:center}
+.hero canvas{position:absolute;inset:0 0 0 auto;width:58%;height:100%}
+.hero .ancho{position:relative;padding-block:56px}
+.hero .grande{margin-top:28px;max-width:38ch}
+.estado{margin-top:22px;font-weight:600}
+.diario{padding-block:clamp(56px,8vw,112px);border-top:6px double var(--tinta)}
+.cabecera{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding-bottom:36px}
+.camino{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--tinta)}
+.camino li{padding:26px 22px 34px}
+.camino li+li{border-left:1px solid var(--linea)}
+.camino li:first-child{padding-left:0}
+.camino p{margin-top:10px;font-size:16px;line-height:1.5}
+.cert{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:48px}
+.cert .num{font:400 clamp(84px,14vw,220px)/.85 var(--titulo);letter-spacing:-.05em;font-variant-numeric:lining-nums}
+.cert h3{max-width:26ch;font-size:clamp(22px,2.2vw,32px)}
+.cert div p{margin-top:12px}
+.proc{background:var(--azul);--linea:#8fabc5}
+.proc .ancho{padding-block:clamp(56px,8vw,104px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin:36px 0 28px}
+.cols h3{padding-bottom:12px;border-bottom:1px solid var(--tinta)}
+.cols li{padding:13px 0;border-bottom:1px solid var(--linea);font-size:19px}
+.voz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);padding-block:clamp(56px,8vw,112px)}
+.voz .grande{margin:22px 0 14px}
+.palabras li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-family:var(--titulo);font-size:calc(24px + var(--n)*3.6px);line-height:1.16;border-bottom:1px solid var(--linea);padding-block:6px}
+.palabras b{font:600 17px var(--texto)}
+.lugar{border-top:1px solid var(--tinta)}
+.pie{background:var(--tinta1);color:#fff}
+.pie img{height:56px;width:auto}
+@media (max-width:860px){
+  .barra .marca{font-size:19px;gap:10px}.barra .marca img{height:28px}
+  .hero{min-height:0}
+  .hero canvas{width:100%;opacity:.24}
+  .cabecera,.cols,.voz,.cert{grid-template-columns:minmax(0,1fr)}
+  .camino{grid-template-columns:minmax(0,1fr)}
+  .camino li{padding:18px 0}.camino li+li{border-left:0;border-top:1px solid var(--linea)}
+  .palabras li{font-size:calc(21px + var(--n)*1.8px)}
+}
+.barra .marca{display:flex;align-items:center;min-height:44px}.barra .marca,.barra nav a{white-space:nowrap}
+@media (max-width:1140px){.barra nav{display:none}}
+@media (max-width:860px){.barra .tel{display:none}.barra .marca{font-size:23px}}
+@media (max-width:360px){.barra .marca{font-size:19px;gap:8px}}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: no debe aparecer en Google. Quitar esta línea solo al publicar en el dominio del cliente. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de sitio para la Dra. Eli Márquez | José Luis Gómez</title>
+<meta name="description" content="Propuesta de diseño. No es el sitio oficial de la Dra. Eli Márquez.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/svg+xml" href="/demos/eli-marquez/img/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Mulish:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="/demos/comun/base.css">
+<link rel="stylesheet" href="/demos/eli-marquez/estilos.css">
+</head>
+<body data-horario="[[9,19],[9,19],[9,19],[9,19],[9,19],[9,13],null]">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="propuesta">Propuesta de diseño de <a href="https://joseluisgomez.com.mx/">José Luis Gómez</a>. No es el sitio oficial de la Dra. Eli Márquez.</p>
+
+<header class="barra">
+  <a class="marca" href="#contenido"><img src="/demos/eli-marquez/img/logo.svg" alt="Dra. Eli Márquez, cirugía plástica" width="2314" height="1608"></a>
+  <nav aria-label="Principal">
+    <a href="#trazo">Un solo trazo</a>
+    <a href="#procedimientos">Con o sin cirugía</a>
+    <a href="#doctora">La doctora</a>
+    <a href="#ubicacion">Consultorio</a>
+  </nav>
+  <a class="tel" href="tel:+523311808067">33 1180 8067</a>
+</header>
+
+<main id="contenido">
+  <section class="hero ancho">
+    <div>
+      <h1>Cirugía plástica con mirada de artista</h1>
+      <p class="grande">La Dra. Elizabeth Márquez Ferreiro busca resultados naturales, elegantes y a la medida de cada persona, con cirugía o sin ella.</p>
+      <div class="acciones">
+        <a class="boton" href="tel:+523311808067">Llamar para una valoración</a>
+        <a class="enlace" href="#procedimientos">Ver opciones</a>
+      </div>
+      <p class="estado"></p>
+    </div>
+    <img class="figura" src="/demos/eli-marquez/img/figura.svg" alt="La figura de un solo trazo del logo de la doctora" width="714" height="1608">
+  </section>
+
+  <section class="trazo" id="trazo">
+    <div class="ancho">
+      <div>
+        <h2>Su logo es una figura hecha de un solo trazo. Dibuja el tuyo</h2>
+        <p class="grande">Pasa el dedo o el cursor sin levantarlo. Cada quien hace una línea distinta, y de eso se trata su trabajo.</p>
+        <button type="button" id="borrar">Borrar y empezar otra vez</button>
+      </div>
+      <canvas id="papel" role="img" aria-label="Espacio para dibujar una línea"></canvas>
+    </div>
+  </section>
+
+  <section class="proc ancho" id="procedimientos">
+    <h2>¿Con cirugía o sin cirugía?</h2>
+    <div class="modo" role="group" aria-label="Tipo de tratamiento">
+      <button type="button" data-m="con" aria-pressed="true">Con cirugía</button>
+      <button type="button" data-m="sin" aria-pressed="false">Sin cirugía</button>
+    </div>
+    <ul id="opciones" aria-live="polite"></ul>
+    <p class="fuente">Texto de ejemplo. Antes de publicarse lo revisa la doctora. Qué conviene en cada caso se decide en la valoración.</p>
+  </section>
+
+  <section class="doctora" id="doctora">
+    <div class="ancho">
+      <h2>La doctora</h2>
+      <dl>
+        <div><dt>2012</dt><dd>Especialista en cirugía plástica y reconstructiva, formada en el Centro Médico Nacional de Occidente del IMSS</dd></div>
+        <div><dt>Siempre Joven</dt><dd>Funda su propia clínica, hoy en el piso 7 de Av. Central 911</dd></div>
+        <div><dt>1637</dt><dd>Es su número de certificado ante el Consejo Mexicano de Cirugía Plástica, Estética y Reconstructiva. <a href="https://directoriocirugiaplastica.mx/doctor/1637/" target="_blank" rel="noopener">Comprobarlo</a></dd></div>
+      </dl>
+      <p class="grande">La califican con 4.8 en Google (12 opiniones) y 5 de 5 en Doctoralia (25 opiniones). <a href="https://www.google.com/maps/search/?api=1&amp;query=Dra.+El%C3%AD+M%C3%A1rquez+Cirug%C3%ADa+Pl%C3%A1stica+SiempreJoven+Zapopan" target="_blank" rel="noopener">Leer las de Google</a></p>
+    </div>
+  </section>
+
+  <section class="lugar ancho" id="ubicacion">
+    <div>
+      <h2>Av. Central 911, piso 7</h2>
+      <p class="grande">Consultorio 11A. Av. Central Guillermo González Camarena, Residencial Poniente, 45136 Zapopan, Jalisco</p>
+      <dl class="horas">
+        <div data-dias="0,1,2,3,4"><dt>Lunes a viernes</dt><dd>9 a.m. a 7 p.m.</dd></div>
+        <div data-dias="5"><dt>Sábado</dt><dd>9 a.m. a 1 p.m.</dd></div>
+        <div data-dias="6"><dt>Domingo</dt><dd>Cerrado</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dra.+El%C3%AD+M%C3%A1rquez+Cirug%C3%ADa+Pl%C3%A1stica+SiempreJoven+Zapopan" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="enlace" href="tel:+523311808067">Llamar al 33 1180 8067</a>
+      </div>
+    </div>
+    <iframe title="Mapa de Dra. Eli Márquez" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dra.+El%C3%AD+M%C3%A1rquez+Cirug%C3%ADa+Pl%C3%A1stica+SiempreJoven+Zapopan&amp;hl=es-419&amp;z=16&amp;output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <img src="/demos/eli-marquez/img/logo.svg" alt="Dra. Eli Márquez, cirugía plástica" width="2314" height="1608">
+    <p class="legal">Aquí van las cédulas profesionales, el aviso de COFEPRIS y el aviso de privacidad, cuando la doctora los proporcione.</p>
+  </div>
+</footer>
+<div class="fija">
+  <a href="tel:+523311808067">Llamar</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dra.+El%C3%AD+M%C3%A1rquez+Cirug%C3%ADa+Pl%C3%A1stica+SiempreJoven+Zapopan" target="_blank" rel="noopener">Cómo llegar</a>
+</div>
+<script src="/demos/comun/base.js"></script>
+<script src="/demos/eli-marquez/app.js"></script>
+</body>
+</html>

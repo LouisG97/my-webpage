@@ -2,7 +2,11 @@
 // Con pausa: [abre, cierra, abre, cierra]. Siempre abierto: [0, 24]. Sin confirmar: null en lugar de la lista.
 const HORARIO = JSON.parse(document.body.dataset.horario);
 const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-const horaTexto = h => `${h > 12 ? h - 12 : h} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+// 18.5 = 6:30 p.m.
+const horaTexto = h => {
+  const e = Math.floor(h), m = Math.round((h - e) * 60);
+  return `${e > 12 ? e - 12 : e}${m ? `:${String(m).padStart(2, '0')}` : ''} ${e < 12 ? 'a.m.' : 'p.m.'}`;
+};
 
 // Hora de Guadalajara, sin importar dónde esté quien visita
 function ahoraGdl(fecha = new Date()) {

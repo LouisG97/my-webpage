@@ -1,0 +1,56 @@
+/* Azul de su uniforme, el gris lila de sus portadas y cobre; la ola con punto es la de su logo */
+:root{
+  --lila:#e6e0e4;--azul:#1d55b8;--marino:#1d3246;--cobre:#c4562a;
+  --fondo:#fff;--tinta:#1d3246;--linea:#cbc3c9;--boton:#1d55b8;--boton2:#1a469a;--sobre:#fff;--foco:#c4562a;
+  --franja:#1d3246;--franja-tinta:#fff;--radio:14px;--barra-fondo:#e6e0e4;
+  --titulo:"Red Hat Display",system-ui,sans-serif;--texto:"Red Hat Text",system-ui,sans-serif;
+}
+h1,h2{font-weight:700;line-height:1.03;letter-spacing:-.035em}
+h1{font-size:clamp(46px,6.6vw,104px)}
+h2{font-size:clamp(33px,4.1vw,62px)}
+h3{font-size:clamp(22px,2vw,28px);font-weight:700;line-height:1.2}
+.barra .marca img{height:52px;width:auto}
+.hero{background:var(--lila);overflow:hidden}
+.texto{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px clamp(32px,5vw,80px);align-items:end;padding-top:clamp(28px,4vw,56px)}
+.texto .acciones{margin-top:24px}
+#ola{width:100%;height:auto;aspect-ratio:1400/420;overflow:visible}
+.cuerpo{fill:var(--azul)}
+#marcas circle{fill:var(--azul);opacity:.45}
+#punto{fill:var(--cobre);transition:none}
+.paso{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px clamp(32px,5vw,80px);align-items:start;padding-block:28px clamp(48px,5vw,72px);background:var(--azul);color:#fff;--foco:#fff;margin-top:-1px}
+.paso label{display:grid;gap:6px;font-weight:700;font-size:19px}
+.paso input{width:100%;height:48px;accent-color:#ff9a6e;cursor:pointer}
+.paso h2{font-size:clamp(28px,3vw,44px)}
+.paso .grande{margin-top:10px;min-height:4.6em;max-width:52ch}
+.camino{background:linear-gradient(var(--lila) 0 0)}
+.implantes .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);padding-block:clamp(56px,8vw,112px)}
+.implantes li{padding:16px 0;border-bottom:1px solid var(--linea);font:700 clamp(22px,2.2vw,32px)/1.2 var(--titulo);color:var(--cobre)}
+.implantes ul{margin:14px 0 20px}
+.proc{padding-bottom:clamp(56px,8vw,112px)}
+.proc>div{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:32px 0}
+.proc>div>div{padding:clamp(22px,2.6vw,38px);background:var(--lila);border-radius:var(--radio)}
+.proc>div>div:nth-child(3){order:4}
+.proc>div p{margin-top:8px;max-width:40ch}
+.cert{max-width:70ch;font-size:19px}
+.cert strong{font:800 1.5em/1 var(--titulo);color:var(--azul)}
+.semana{background:var(--marino);color:#fff;--foco:#fff}
+.semana .ancho{padding-block:clamp(56px,8vw,104px)}
+.semana .grande{margin:16px 0 30px}
+.semana li{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:16px;min-height:52px}
+.semana .pista{position:relative;height:38px;border-bottom:1px solid #46607a}
+.semana .rato{position:absolute;inset-block:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:14px;background:#7ea9ee;color:var(--marino);border-radius:10px;font-weight:700;font-size:16px;white-space:nowrap}
+.semana .hoy{font-weight:800}
+.semana .hoy .rato{background:#ff9a6e}
+.semana .cerrado{line-height:38px}
+.semana .fuente{margin-top:24px}
+.pie{background:var(--azul);color:#fff}
+.pie img{height:72px;width:auto}
+@media (max-width:860px){
+  .barra .marca img{height:40px}.barra{gap:12px}.barra .tel{font-size:15px}
+  .texto,.paso,.implantes .ancho,.proc>div{grid-template-columns:minmax(0,1fr)}
+  .proc>div>div:nth-child(3){order:0}
+  .semana li{grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:12px}
+  .semana .rato{padding-inline:10px;font-size:15px}
+}
+.barra .marca{display:flex;align-items:center;min-height:44px}.barra .marca,.barra nav a{white-space:nowrap}
+@media (max-width:860px){#punto{r:44px}#marcas circle{r:14px}#ola{margin-block:18px 6px}}

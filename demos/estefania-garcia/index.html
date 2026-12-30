@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: no debe aparecer en Google. Quitar esta línea solo al publicar en el dominio del cliente. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de sitio para la Dra. Estefanía García | José Luis Gómez</title>
+<meta name="description" content="Propuesta de diseño. No es el sitio oficial de la Dra. Estefanía García.">
+<meta name="theme-color" content="#eedcd6">
+<link rel="icon" type="image/svg+xml" href="/demos/estefania-garcia/img/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Figtree:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="/demos/comun/base.css">
+<link rel="stylesheet" href="/demos/estefania-garcia/estilos.css">
+</head>
+<body data-horario="[[10,20],[10,20],[10,20],[10,20],[10,20],null,null]">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="propuesta">Propuesta de diseño de <a href="https://joseluisgomez.com.mx/">José Luis Gómez</a>. No es el sitio oficial de la Dra. Estefanía García.</p>
+
+<header class="barra">
+  <a class="marca" href="#contenido"><img class="mono" src="/demos/estefania-garcia/img/marca.svg" alt="" width="829" height="831"><img class="nombre" src="/demos/estefania-garcia/img/nombre.svg" alt="Dra. Estefanía García" width="2972" height="218"></a>
+  <nav aria-label="Principal">
+    <a href="#fechas">Fechas</a>
+    <a href="#procedimientos">Procedimientos</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#ubicacion">Consultorio</a>
+  </nav>
+  <a class="tel" href="tel:+523351300629">33 5130 0629</a>
+</header>
+
+<main id="contenido">
+  <section class="hero ancho">
+    <div>
+      <h1>Resaltar lo tuyo, <i>no cambiar quién eres</i></h1>
+      <p class="grande">La Dra. Estefanía García Ramírez es cirujana plástica certificada. Ahora te recibe en el Hospital San Javier, en Guadalajara.</p>
+      <div class="acciones">
+        <a class="boton" href="tel:+523351300629">Agendar una valoración</a>
+        <a class="enlace" href="#ubicacion">Ver el nuevo consultorio</a>
+      </div>
+      <p class="estado"></p>
+    </div>
+    <svg class="flor" id="flor" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
+  </section>
+
+  <section class="fechas" id="fechas">
+    <div class="ancho">
+      <div class="pide">
+        <h2>¿Tienes una fecha en mente?</h2>
+        <p class="grande">Una boda, un viaje, el regreso al trabajo. Elige el día y mira con cuánto tiempo conviene empezar.</p>
+        <label for="dia">Mi fecha importante<input type="date" id="dia"></label>
+        <p id="resumen" class="grande" aria-live="polite"></p>
+      </div>
+      <div>
+        <ol id="plan"></ol>
+        <p class="fuente">Ejemplo ilustrativo, no es una indicación médica. Los tiempos reales dependen de cada cirugía y de cada persona, y los define la doctora.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="proc ancho" id="procedimientos">
+    <h2>Procedimientos</h2>
+    <div>
+      <div><h3>Mama</h3><p>Aumento, levantamiento y corrección de mamas tuberosas.</p></div>
+      <div><h3>Abdomen y cuerpo</h3><p>Abdominoplastia, lipoabdominoplastia con reparación de diástasis, liposucción y BodyTite.</p></div>
+      <div><h3>Después del embarazo</h3><p>Mommy makeover: un plan que junta los procedimientos que cada mamá necesita.</p></div>
+      <div><h3>Rostro</h3><p>Toxina botulínica y ácido hialurónico.</p></div>
+    </div>
+  </section>
+
+  <section class="dudas" id="preguntas">
+    <div class="ancho">
+      <h2>Preguntas que le hacen seguido</h2>
+      <div>
+        <details open><summary>¿Cuánto dura la recuperación?</summary><p>Depende del procedimiento, de tu salud y de tu trabajo. En la valoración recibes un plan con los días de reposo, las revisiones y cuándo puedes volver a manejar, cargar y hacer ejercicio.</p></details>
+        <details><summary>¿Puedo embarazarme después de una cirugía plástica?</summary><p>Cuéntale tus planes antes de operarte. Si quieres tener hijos pronto, puede convenir esperar, sobre todo en cirugías de abdomen y mama.</p></details>
+        <details><summary>¿Cómo sé que mi cirujana está certificada?</summary><p>Busca su nombre en el directorio del Consejo Mexicano de Cirugía Plástica, Estética y Reconstructiva. La Dra. García tiene el certificado 2515, renovado en 2024 y con siguiente renovación en 2029. <a href="https://directoriocirugiaplastica.mx/doctor/2515/" target="_blank" rel="noopener">Comprobarlo</a></p></details>
+        <details><summary>¿Dónde se formó?</summary><p>En el Instituto Jalisciense de Cirugía Reconstructiva Dr. José Guerrerosantos, de la Secretaría de Salud Jalisco, en Guadalajara.</p></details>
+        <p class="fuente">Texto de ejemplo. Antes de publicarse lo revisa la doctora.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lugar ancho" id="ubicacion">
+    <div>
+      <h2>Hospital San Javier</h2>
+      <p class="grande">José María Heredia 2960, Prados Providencia, 44670 Guadalajara, Jalisco</p>
+      <dl class="horas">
+        <div data-dias="0,1,2,3,4"><dt>Lunes a viernes</dt><dd>10 a.m. a 8 p.m.</dd></div>
+        <div data-dias="5,6"><dt>Sábado y domingo</dt><dd>Cerrado</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dra.+Estefania+Garcia+Cirugia+Plastica+Jos%C3%A9+Mar%C3%ADa+Heredia+2960+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="enlace" href="tel:+523351300629">Llamar al 33 5130 0629</a>
+      </div>
+    </div>
+    <iframe title="Mapa de Dra. Estefanía García" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dra.+Estefania+Garcia+Cirugia+Plastica+Jos%C3%A9+Mar%C3%ADa+Heredia+2960+Guadalajara&amp;hl=es-419&amp;z=16&amp;output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <img class="nombre" src="/demos/estefania-garcia/img/nombre-claro.svg" alt="Dra. Estefanía García" width="2972" height="218">
+    <a href="https://www.instagram.com/draestefania.garcia/" target="_blank" rel="noopener">Instagram</a>
+    <p class="legal">Aquí van las cédulas profesionales, el aviso de COFEPRIS y el aviso de privacidad, cuando la doctora los proporcione.</p>
+  </div>
+</footer>
+<div class="fija">
+  <a href="tel:+523351300629">Llamar</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dra.+Estefania+Garcia+Cirugia+Plastica+Jos%C3%A9+Mar%C3%ADa+Heredia+2960+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+</div>
+<script src="/demos/comun/base.js"></script>
+<script src="/demos/estefania-garcia/app.js"></script>
+</body>
+</html>
