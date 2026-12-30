@@ -1,0 +1,56 @@
+/* Verde limón de su sala de espera y rojo de la franja del edificio */
+:root{
+  --limon:#c5ec6a;--bosque:#17301c;--rojo:#c8202f;--hueso:#fbf8ee;
+  --fondo:#fbf8ee;--tinta:#17301c;--linea:#cbd3b6;--boton:#c8202f;--boton2:#a51522;--sobre:#fff;--foco:#17301c;
+  --franja:#17301c;--franja-tinta:#fff;--barra-fondo:#c5ec6a;--radio:18px;
+  --titulo:"Baloo 2",system-ui,sans-serif;--texto:"Nunito Sans",system-ui,sans-serif;
+}
+h1,h2{font-weight:800;line-height:.98;letter-spacing:-.02em}
+h1{font-size:clamp(48px,6.2vw,94px)}
+h2{font-size:clamp(36px,4.6vw,64px)}
+h3{font-size:27px;line-height:1.15;font-weight:700}
+.barra .marca img{height:66px;width:auto}
+.hero{background:var(--limon)}
+.hero .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(16px,2vw,32px) 0}
+.hero .ancho>div:first-child{padding-bottom:clamp(24px,5vw,72px)}
+.hero .grande{margin-top:18px;max-width:42ch}
+.estado{margin-top:14px;font-weight:700}
+.corte{align-self:end}
+#perro{width:100%;touch-action:pan-y;cursor:crosshair}
+.control{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 24px;margin-bottom:24px;background:var(--bosque);color:#fff;border-radius:99px;font-weight:600}
+.control button{min-height:44px;padding:0 22px;border:0;border-radius:99px;background:var(--limon);color:var(--bosque);font-weight:800;cursor:pointer;white-space:nowrap}
+.control button:hover{background:#fff}
+.servicios{background:var(--rojo);color:#fff;--foco:#fff}
+.servicios .ancho{padding-block:clamp(56px,7vw,100px)}
+.servicios ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);margin-top:36px}
+.servicios p{max-width:32ch}
+.horario{padding-block:clamp(60px,7vw,104px)}
+.horario .grande{margin-top:12px}
+.semana{position:relative;margin-top:36px;display:grid;gap:8px}
+.semana .dia{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center}
+.semana .dia.hoy span{font-weight:800}
+.pista{position:relative;height:40px;background:#ebe9d8;border-radius:10px;overflow:hidden}
+.pista i{position:absolute;inset-block:0;background:var(--limon);border-radius:10px}
+.hoy .pista i{background:#8fc323}
+.pista b{position:absolute;inset-block:0;width:4px;margin-left:-2px;background:var(--rojo)}
+.marcas{display:grid;grid-template-columns:112px minmax(0,1fr);font-size:14px;font-weight:600}
+.marcas div{position:relative;height:22px}
+.marcas em{position:absolute;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.temas{background:var(--bosque);color:#fff;--foco:var(--limon)}
+.temas .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(56px,7vw,96px)}
+.temas .grande{margin-top:14px}
+.temas dl{display:grid;gap:12px}
+.temas dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:19px}
+.temas dt{font-weight:800}
+.temas dl div::after{content:"";flex:0 0 100%;height:18px;border-radius:9px;background:linear-gradient(var(--limon),var(--limon)) 0/calc(var(--n)/25*100%) 100% no-repeat,rgb(255 255 255/.12)}
+.pie{background:var(--rojo);color:#fff}
+.pie img{height:92px;width:auto}
+@media (max-width:860px){
+  .hero .ancho,.temas .ancho{grid-template-columns:minmax(0,1fr)}
+  .hero .ancho>div:first-child{padding-bottom:0}
+  .barra .marca img{height:52px}
+  .servicios ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+  .servicios h3{font-size:clamp(17px,5.4vw,23px)}
+  .semana .dia,.marcas{grid-template-columns:44px minmax(0,1fr)}
+  .control{font-size:15px;line-height:1.3;padding-left:18px;gap:8px}.control button{padding:0 16px}
+}

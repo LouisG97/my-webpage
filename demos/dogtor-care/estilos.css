@@ -1,0 +1,55 @@
+/* Los cuatro colores de su logo: azul marino, celeste, gris y verde */
+:root{
+  --marino:#0b2f56;--celeste:#70c2e6;--verde:#abd47c;--gris:#e6eaee;
+  --fondo:#fff;--tinta:#0b2f56;--linea:#cfd9e2;--boton:#abd47c;--boton2:#c0e396;--sobre:#0b2f56;--foco:#1b7fb0;
+  --franja:#70c2e6;--franja-tinta:#0b2f56;--radio:10px;--fija:#0b2f56;--fija-tinta:#fff;
+  --titulo:Raleway,system-ui,sans-serif;--texto:Raleway,system-ui,sans-serif;
+}
+body{font-feature-settings:"lnum";font-weight:500}
+h1,h2{font-weight:800;line-height:1.04;letter-spacing:-.025em}
+h1{font-size:clamp(44px,5.4vw,84px)}
+h2{font-size:clamp(32px,3.8vw,54px)}
+h3{font-size:clamp(24px,2.4vw,32px);line-height:1.2}
+.barra .marca img{height:44px;width:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--marino);color:#fff;--foco:#fff}
+.hero-texto{align-self:center;padding:56px clamp(28px,4vw,64px) 56px var(--orilla)}
+.hero output{display:block;color:var(--verde);font-weight:300;font-size:1.12em;letter-spacing:-.04em;white-space:nowrap;font-feature-settings:"lnum","tnum"}
+.hero .grande{margin-top:22px;max-width:40ch}
+.escena{position:relative;min-height:min(640px,76vh)}
+.escena svg{position:absolute;inset:0;width:100%;height:100%}
+.escena label{position:absolute;inset:auto 0 0;display:grid;gap:2px;padding:12px clamp(20px,4vw,48px) 14px;background:rgb(6 24 46/.86);font-size:15px;font-weight:600}
+.escena input{width:100%;height:40px;accent-color:var(--verde);cursor:pointer}
+.urgencia{background:var(--gris)}
+.urgencia .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:clamp(56px,7vw,100px)}
+.signos{display:grid;gap:8px;margin-top:26px}
+.signos button{min-height:56px;padding:10px 20px;text-align:left;font-weight:700;font-size:18px;background:#fff;border:2px solid transparent;border-radius:var(--radio);cursor:pointer}
+.signos button:hover{border-color:var(--celeste)}
+.signos [aria-pressed=true]{background:var(--marino);color:#fff}
+.indicacion{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:clamp(24px,3vw,44px);background:#fff;border-radius:var(--radio)}
+.nivel{padding:6px 16px;border-radius:99px;font-weight:800;background:#c62f2f;color:#fff}
+.nivel.llama{background:var(--verde);color:var(--marino)}
+.indicacion .grande{flex:1}
+.areas{display:grid;grid-template-columns:1fr 1fr}
+.area{padding:clamp(48px,6vw,88px) var(--orilla)}
+.area svg{width:clamp(110px,13vw,190px);margin-bottom:28px}
+.area .grande{margin-top:14px;max-width:36ch}
+.gatos{background:var(--celeste);padding-right:clamp(24px,4vw,64px)}.gatos svg{fill:#fff}
+.perros{background:var(--verde);padding-left:clamp(24px,4vw,64px)}.perros svg{fill:#fff}
+.area .ojos{fill:var(--marino);transform-origin:50% 50%;animation:parpadeo 5s infinite}
+.perros .ojos{animation-delay:2.1s}
+@keyframes parpadeo{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.servicios{padding-top:clamp(64px,8vw,112px)}
+.servicios ul{columns:3;column-gap:clamp(24px,5vw,72px);margin-top:32px}
+.servicios li{break-inside:avoid;padding:14px 0;border-bottom:1px solid var(--linea);font-size:clamp(19px,1.8vw,24px);font-weight:600}
+.nota{margin-top:32px}
+.pie{background:var(--marino);color:#fff}
+.pie img{height:52px;width:auto}
+@media (max-width:860px){
+  .hero,.urgencia .ancho,.areas{grid-template-columns:minmax(0,1fr)}
+  .barra{gap:14px}.barra .marca img{height:32px}
+  .hero-texto{padding:34px var(--orilla) 34px}
+  .escena{min-height:380px}
+  .area{padding-inline:var(--orilla)}
+  .servicios ul{columns:1}
+  .pie img{height:42px}
+}

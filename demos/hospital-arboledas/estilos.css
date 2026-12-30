@@ -1,0 +1,55 @@
+/* Azul de su fachada y sus puertas; el arco de su logo da forma a la portada */
+:root{
+  --azul:#1f4fa0;--electrico:#1767d8;--noche:#0a1a35;--hielo:#eaf0fa;--ambar:#ffb43a;
+  --fondo:#fff;--tinta:#0f2142;--linea:#ccd8eb;--boton:#1f4fa0;--boton2:#163c7d;--sobre:#fff;--foco:#1767d8;
+  --franja:#0a1a35;--franja-tinta:#fff;--radio:6px;
+  --titulo:Montserrat,system-ui,sans-serif;--texto:Montserrat,system-ui,sans-serif;
+}
+body{font-size:16px}
+h1,h2{font-weight:750;line-height:1.07;letter-spacing:-.03em}
+h1{font-size:clamp(38px,4.5vw,68px)}
+h2{font-size:clamp(29px,3.4vw,48px)}
+.marca:has(span){display:flex;align-items:center;gap:14px;line-height:1.1;font-size:15px;font-weight:500}
+.marca img{height:60px;width:auto}
+.marca b{display:block;font-size:24px;font-weight:750;letter-spacing:-.01em}
+.hero{background:linear-gradient(var(--fondo) 0 0)}
+.hero .ancho{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(16px,2vw,28px) 0}
+.hero .ancho>div:first-child{padding-bottom:clamp(24px,5vw,72px)}
+.hero .grande{margin-top:22px;max-width:42ch}
+.estado{margin-top:14px;font-weight:650}
+.tomografo{align-self:end;padding:clamp(28px,3.4vw,50px) clamp(20px,2.6vw,40px) 18px;background:var(--noche);color:#fff;border-radius:min(50vw,320px) min(50vw,320px) 0 0;--foco:#fff}
+#corte{width:min(100%,46vh);margin-inline:auto}
+.zona{text-align:center;min-height:104px}
+.zona h2{font-size:26px}
+.zona p{margin:6px auto 0;max-width:40ch;line-height:1.45}
+.tomografo label{display:block;margin-top:10px;font-size:14px;font-weight:600}
+.tomografo label svg{width:62%;margin:4px auto 0;fill:#6f8fc4}
+#haz{fill:var(--ambar)}
+.tomografo input{display:block;width:62%;height:40px;margin-inline:auto;accent-color:var(--ambar);cursor:pointer}
+.tomografo .fuente{text-align:center;font-size:13px}
+.precios{background:var(--azul);color:#fff;--foco:#fff}
+.precios .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);padding-block:clamp(56px,7vw,104px)}
+.intro{position:sticky;top:calc(var(--barra) + 24px);align-self:start}
+.intro .grande{margin-top:16px;max-width:38ch}
+.total{margin:30px 0 18px;padding-top:18px;border-top:2px solid rgb(255 255 255/.4)}
+.total output{display:block;font-size:clamp(58px,7.6vw,116px);line-height:1;font-weight:750;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#detalle{min-height:1.6em;margin-top:8px}
+#lista label{display:flex;align-items:center;gap:16px;min-height:54px;padding:6px 0;border-bottom:1px solid rgb(255 255 255/.28);cursor:pointer;font-weight:550}
+#lista label:hover{background:rgb(255 255 255/.07)}
+#lista input{flex:none;width:24px;height:24px;accent-color:var(--ambar)}
+#lista span{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.servicios{background:var(--hielo)}
+.servicios .ancho{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:clamp(48px,6vw,88px)}
+.anio{font-size:clamp(110px,18vw,270px);line-height:.8;font-weight:800;letter-spacing:-.07em;color:var(--azul);font-variant-numeric:lining-nums}
+.servicios .grande{margin:14px 0 10px;max-width:52ch}
+.pie{background:var(--noche);color:#fff}
+@media (max-width:860px){
+  .hero .ancho,.precios .ancho,.servicios .ancho{grid-template-columns:minmax(0,1fr)}
+  .hero .ancho>div:first-child{padding-bottom:0}
+  .barra{gap:12px}.barra .marca{font-size:11.5px;gap:10px}.barra .marca img{height:46px}.barra .marca b{font-size:18px}
+  .barra .tel{font-size:15px}
+  .tomografo{margin-inline:calc(var(--orilla)*-.4)}
+  .tomografo label svg,.tomografo input{width:80%}
+  .intro{position:static}
+  .total{position:static}
+}

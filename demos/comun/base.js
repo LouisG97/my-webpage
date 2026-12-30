@@ -1,4 +1,5 @@
 // Horario en <body data-horario>: 7 lugares, 0 = lunes, [abre, cierra] en 24 h o null si cierra ese día.
+// Con pausa: [abre, cierra, abre, cierra]. Siempre abierto: [0, 24]. Sin confirmar: null en lugar de la lista.
 const HORARIO = JSON.parse(document.body.dataset.horario);
 const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 const horaTexto = h => `${h > 12 ? h - 12 : h} ${h < 12 ? 'a.m.' : 'p.m.'}`;
@@ -14,10 +15,15 @@ function ahoraGdl(fecha = new Date()) {
   };
 }
 
+const tramos = d => (!d ? [] : d.length === 4 ? [d.slice(0, 2), d.slice(2)] : [d]);
+
 function textoEstado({ dia, hora }, horario = HORARIO) {
-  const hoy = horario[dia];
-  if (hoy && hora >= hoy[0] && hora < hoy[1]) return `Abierto ahora, hasta las ${horaTexto(hoy[1])}`;
-  if (hoy && hora < hoy[0]) return `Hoy abre a las ${horaTexto(hoy[0])}`;
+  if (!horario) return '';
+  if (horario.every(d => d && d[0] === 0 && d[1] === 24)) return 'Abierto ahora. Atiende las 24 horas';
+  for (const [abre, cierra] of tramos(horario[dia])) {
+    if (hora < abre) return `Hoy abre a las ${horaTexto(abre)}`;
+    if (hora < cierra) return `Abierto ahora, hasta las ${horaTexto(cierra)}`;
+  }
   for (let n = 1; n <= 7; n++) {
     const d = (dia + n) % 7;
     if (horario[d]) return `Cerrado ahora. Abre ${n === 1 ? 'mañana' : `el ${DIAS[d]}`} a las ${horaTexto(horario[d][0])}`;

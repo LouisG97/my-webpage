@@ -1,0 +1,63 @@
+/* Turquesa de su letrero y sus paredes; Rubik, la letra de los títulos de sus guías */
+:root{
+  --verde:#187f8f;--hondo:#0b414b;--claro:#e3f1f1;--menta:#8fe0dd;--coral:#e4572e;
+  --fondo:#fff;--tinta:#12363d;--linea:#c4dcde;--boton:#12707e;--boton2:#0b5964;--sobre:#fff;--foco:#12707e;
+  --franja:#0b414b;--franja-tinta:#fff;--barra-fondo:#e3f1f1;--radio:14px;
+  --titulo:Rubik,system-ui,sans-serif;--texto:Rubik,system-ui,sans-serif;
+}
+h1,h2{font-weight:700;line-height:1.06;letter-spacing:-.025em}
+h1{font-size:clamp(40px,4.7vw,70px)}
+h2{font-size:clamp(30px,3.6vw,50px)}
+h3{font-size:23px;line-height:1.25;font-weight:600}
+.barra .marca img{height:58px;width:auto}
+.hero{background:var(--claro)}
+.hero .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(24px,3vw,48px) clamp(48px,6vw,88px)}
+.hero .grande{margin-top:22px;max-width:44ch}
+.estado{margin-top:14px;font-weight:600}
+.cien{padding:clamp(20px,2.4vw,34px);background:#fff;border-radius:24px}
+.cien h2{font-size:clamp(20px,1.9vw,26px);letter-spacing:-.01em}
+#cien{width:100%;margin:18px 0}
+#cien use{fill:#d3e3e4;transition:fill .35s}
+#cien .si{fill:var(--verde)}
+#cien.g20 .si{fill:#e8973a}
+#cien.g5 .si{fill:var(--coral)}
+.grupos{display:grid;gap:6px}
+.grupos button{display:flex;align-items:center;gap:14px;min-height:52px;padding:6px 16px;text-align:left;background:none;border:2px solid var(--linea);border-radius:12px;cursor:pointer}
+.grupos b{min-width:1.6em;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.grupos button:hover{border-color:var(--verde)}
+.grupos [aria-pressed=true]{background:var(--claro);border-color:var(--verde);font-weight:500}
+.cien .fuente{margin-top:12px}
+.quimio{background:var(--hondo);color:#fff;--foco:var(--menta)}
+.quimio .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding-block:clamp(56px,7vw,104px)}
+.fijo{position:sticky;top:calc(var(--barra) + 28px);align-self:start}
+.fijo svg{height:min(410px,46vh);width:auto;margin-top:24px}
+.fijo .fuente{margin-top:10px}
+#liquido{transition:transform .5s ease-out}
+#gota{animation:cae 1.5s cubic-bezier(.6,0,1,.6) infinite}
+@keyframes cae{0%{transform:translateY(-8px);opacity:0}20%{opacity:1}100%{transform:translateY(34px);opacity:1}}
+.quimio ol{display:grid;gap:clamp(44px,9vh,96px);padding-block:clamp(0px,8vh,90px)}
+.quimio li{padding-left:26px;border-left:4px solid rgb(143 224 221/.3);transition:border-color .4s}
+.quimio li.hecho{border-color:var(--menta)}
+.quimio li p{margin-top:8px;font-size:19px;max-width:42ch}
+.quimio h3{font-size:clamp(25px,2.5vw,34px)}
+.unico{background:var(--menta)}
+.unico .ancho{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;padding-block:clamp(48px,6vw,84px)}
+.unico img{width:clamp(110px,12vw,170px)}
+.unico .grande{margin-top:14px}
+.unico dl div{padding:12px 0;border-bottom:1px solid rgb(11 65 75/.3)}
+.unico dt{font-size:15px}
+.unico dd{font-size:19px;font-weight:600}
+.unico a{display:inline-block;padding-block:6px}
+.servicios{padding-top:clamp(64px,8vw,112px)}
+.servicios ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,88px);margin-top:34px}
+.servicios p{margin-top:6px;max-width:44ch}
+.pie{background:var(--hondo);color:#fff}
+.pie img{height:76px;width:auto}
+@media (max-width:860px){
+  .hero .ancho,.quimio .ancho,.unico .ancho,.servicios ul{grid-template-columns:minmax(0,1fr)}
+  .barra .marca img{height:46px}
+  .quimio .ancho{gap:0}
+  .fijo{z-index:1;top:var(--barra);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;background:var(--hondo)}
+  .fijo svg{height:112px;margin:0;grid-area:1/2/3/3}.fijo h2{font-size:26px}
+  .quimio ol{gap:44px;padding-block:28px 0}
+}

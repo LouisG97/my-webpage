@@ -1,0 +1,50 @@
+/* Azul y naranja del logo en su recepción; barra de acero y muro naranja */
+:root{
+  --azul:#1d63b5;--noche:#0c2c55;--naranja:#e9582b;--cielo:#e8f1fb;
+  --fondo:#fff;--tinta:#0c2c55;--linea:#c9d8ea;--boton:#c8431a;--boton2:#a93512;--sobre:#fff;--foco:#1d63b5;
+  --franja:#0c2c55;--franja-tinta:#fff;--radio:99px;
+  --titulo:Quicksand,system-ui,sans-serif;--texto:Quicksand,system-ui,sans-serif;
+}
+body{font-weight:500}
+h1,h2{font-weight:700;line-height:1.04;letter-spacing:-.035em}
+h1{font-size:clamp(46px,6.4vw,98px)}
+h2{font-size:clamp(34px,4.3vw,60px)}
+.barra{--barra:96px}
+.barra .marca img{height:74px;width:auto}
+.hero>.ancho{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(20px,2.4vw,40px)}
+.hero .grande{margin-top:20px;max-width:46ch}
+.emblema{justify-self:end;max-height:46vh;width:auto;transform-origin:50% 60%}
+.emblema.late{animation:late .28s ease-out}
+@keyframes late{35%{transform:scale(1.045)}}
+.monitor{background:var(--noche);color:#fff;padding-block:26px 22px;--foco:#fff}
+.panel{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px}
+.especies{display:flex;gap:8px}
+.especies button,#oir{min-height:48px;padding:0 24px;border:2px solid rgb(255 255 255/.4);border-radius:99px;background:none;font-weight:700;cursor:pointer}
+.especies button:hover,#oir:hover{border-color:#fff}
+.especies [aria-pressed=true]{background:#fff;color:var(--noche);border-color:#fff}
+#oir[aria-pressed=true]{background:var(--naranja);border-color:var(--naranja);color:#1c0d05}
+.ritmo{margin-left:auto;font-weight:700;font-size:18px}
+.ritmo output{font-size:46px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#ff9a6b}
+#trazo{width:100%;height:clamp(130px,21vh,220px)}
+.servicios{padding-block:clamp(64px,8vw,112px)}
+.servicios h2{max-width:18ch}
+.servicios dl{margin-top:40px}
+.servicios dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 40px;align-items:baseline;padding:18px 0;border-top:2px solid var(--linea)}
+.servicios dt{font-size:clamp(22px,2.3vw,31px);line-height:1.2;font-weight:700;color:var(--azul);letter-spacing:-.02em}
+.servicios dd{max-width:52ch}
+.peluqueria{background:var(--naranja);color:#1f0d04;--boton:#0c2c55;--boton2:#1d4478;--foco:#0c2c55}
+.peluqueria .ancho{padding-block:clamp(56px,7vw,100px)}
+.lista{margin:22px 0 32px;max-width:32ch;font-size:clamp(24px,2.9vw,40px);line-height:1.28;font-weight:600;letter-spacing:-.02em;text-wrap:pretty}
+.lugar iframe{border-radius:24px}
+.pie{background:var(--noche);color:#fff}
+.pie img{height:96px;width:auto}
+@media (max-width:860px){
+  .barra{--barra:76px}
+  .barra .marca img{height:58px}
+  .hero>.ancho{grid-template-columns:minmax(0,1fr)}
+  .emblema{display:none}
+  .panel{gap:14px}
+  .especies{width:100%}.especies button{flex:1;padding:0 6px}
+  .ritmo{margin:0;flex:1;font-size:15px;line-height:1.2}.ritmo output{display:block;font-size:44px}
+  .servicios dl div{grid-template-columns:minmax(0,1fr)}
+}

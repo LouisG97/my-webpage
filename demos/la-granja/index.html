@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: no debe aparecer en Google. Quitar esta línea solo al publicar en el dominio del cliente. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de sitio para Hospital Veterinario La Granja | José Luis Gómez</title>
+<meta name="description" content="Propuesta de diseño. No es el sitio oficial del Hospital Veterinario La Granja.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/demos/la-granja/img/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="/demos/comun/base.css">
+<link rel="stylesheet" href="/demos/la-granja/estilos.css">
+</head>
+<body data-horario="null">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="propuesta">Propuesta de diseño de <a href="https://joseluisgomez.com.mx/">José Luis Gómez</a>. No es el sitio oficial del Hospital Veterinario La Granja.</p>
+
+<header class="barra">
+  <a class="marca" href="#contenido"><img src="/demos/la-granja/img/logo.svg" alt="Hospital Veterinario La Granja" width="2200" height="1530"></a>
+  <nav aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#peluqueria">Peluquería</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="tel" href="tel:+523336465264">33 3646 5264</a>
+</header>
+
+<main id="contenido">
+  <section class="hero">
+    <div class="ancho">
+      <div>
+        <h1>Cada corazón late a su ritmo</h1>
+        <p class="grande">En el Hospital Veterinario La Granja atienden pequeñas especies, con electrocardiograma, laboratorio y rayos X en el mismo lugar.</p>
+        <div class="acciones">
+          <a class="boton" href="https://wa.me/5213310246846" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Hospital+Veterinario+La+Granja+Laurel+de+la+India+4443+Guadalajara" target="_blank" rel="noopener">4.6 en Google, 541 opiniones</a>
+        </div>
+      </div>
+      <img class="emblema" src="/demos/la-granja/img/marca.svg" alt="" width="1180" height="1530">
+    </div>
+    <div class="monitor">
+      <div class="ancho panel">
+        <div class="especies" role="group" aria-label="Elige una especie"></div>
+        <p class="ritmo"><output id="lpm">90</output> latidos por minuto</p>
+        <button type="button" id="oir" aria-pressed="false">Oír el latido</button>
+      </div>
+      <canvas id="trazo" height="230" role="img" aria-label="Trazo del latido de la especie elegida"></canvas>
+      <p class="ancho rango" id="rango" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="servicios ancho" id="servicios">
+    <h2>Lo que dice su fachada, y lo que significa</h2>
+    <dl>
+      <div><dt>Consulta y vacunas</dt><dd>Revisión general, esquema de vacunación y seguimiento.</dd></div>
+      <div><dt>Electrocardiograma</dt><dd>Registra el ritmo del corazón, sobre todo antes de una cirugía o en mascotas mayores.</dd></div>
+      <div><dt>Laboratorio</dt><dd>Análisis para saber qué está pasando por dentro.</dd></div>
+      <div><dt>Rayos X</dt><dd>Huesos, tórax y abdomen sin tener que ir a otro lado.</dd></div>
+      <div><dt>Cirugía y hospitalización</dt><dd>Se opera y se queda en observación en el mismo hospital.</dd></div>
+      <div><dt>Limpieza dental</dt><dd>Quita el sarro que inflama la encía y da mal aliento.</dd></div>
+      <div><dt>Electroacupuntura</dt><dd>Agujas con un estímulo muy suave, como apoyo para el dolor y la movilidad.</dd></div>
+      <div><dt>Alimento y accesorios</dt><dd>Lo de todos los días, sin otra parada.</dd></div>
+    </dl>
+  </section>
+
+  <section class="peluqueria" id="peluqueria">
+    <div class="ancho">
+      <h2>Peluquería felina y canina</h2>
+      <p class="lista">Corte de pelo, baño, secado, retiro de pelo muerto, corte de uñas, limpieza de oídos y de sacos anales.</p>
+      <a class="boton" href="https://wa.me/5213310246846" target="_blank" rel="noopener">Pedir cita de peluquería</a>
+    </div>
+  </section>
+
+  <section class="lugar ancho" id="ubicacion">
+    <div>
+      <h2>Laurel de la India 4443</h2>
+      <p class="grande">Arboledas del Sur, 44980 Guadalajara, Jalisco</p>
+      <dl class="horas">
+        <div><dt>Horario</dt><dd>Por confirmar con el hospital</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hospital+Veterinario+La+Granja+Laurel+de+la+India+4443+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="enlace" href="tel:+523336465264">Llamar al 33 3646 5264</a>
+      </div>
+    </div>
+    <iframe title="Mapa de Hospital Veterinario La Granja" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Hospital+Veterinario+La+Granja+Laurel+de+la+India+4443+Guadalajara&amp;hl=es-419&amp;z=16&amp;output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <img src="/demos/la-granja/img/logo-claro.svg" alt="Hospital Veterinario La Granja" width="2200" height="1530">
+    <a href="https://www.instagram.com/hospital_veterinariolagranja/" target="_blank" rel="noopener">Instagram</a>
+    <p class="legal">Aquí van las cédulas de los médicos veterinarios y el aviso de privacidad, cuando el negocio los proporcione.</p>
+  </div>
+</footer>
+<div class="fija">
+  <a href="tel:+523336465264">Llamar</a>
+  <a href="https://wa.me/5213310246846" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<script src="/demos/comun/base.js"></script>
+<script src="/demos/la-granja/app.js"></script>
+</body>
+</html>

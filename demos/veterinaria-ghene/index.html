@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: no debe aparecer en Google. Quitar esta línea solo al publicar en el dominio del cliente. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de sitio para Clínica Veterinaria Ghene | José Luis Gómez</title>
+<meta name="description" content="Propuesta de diseño. No es el sitio oficial de la Clínica Veterinaria Ghene.">
+<meta name="theme-color" content="#c5ec6a">
+<link rel="icon" type="image/svg+xml" href="/demos/veterinaria-ghene/img/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..800&amp;family=Nunito+Sans:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="/demos/comun/base.css">
+<link rel="stylesheet" href="/demos/veterinaria-ghene/estilos.css">
+</head>
+<body data-horario="[[10,14,16,19],[10,14,16,19],[10,14,16,19],[10,14,16,19],[10,14,16,19],[10,15],null]">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="propuesta">Propuesta de diseño de <a href="https://joseluisgomez.com.mx/">José Luis Gómez</a>. No es el sitio oficial de la Clínica Veterinaria Ghene.</p>
+
+<header class="barra">
+  <a class="marca" href="#contenido"><img src="/demos/veterinaria-ghene/img/logo.svg" alt="Veterinaria Ghene" width="2095" height="960"></a>
+  <nav aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#horario">A qué hora ir</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="tel" href="tel:+523336381101">33 3638 1101</a>
+</header>
+
+<main id="contenido">
+  <section class="hero">
+    <div class="ancho">
+      <div>
+        <h1>Consulta y estética desde 1990</h1>
+        <p class="grande">En Ghene revisan a tu mascota, la curan y también la dejan presentable. Todo en la misma clínica de la colonia Independencia.</p>
+        <div class="acciones">
+          <a class="boton" href="tel:+523336381101">Llamar a la clínica</a>
+          <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Clinica+Veterinaria+Ghene+Mil+Cumbres+102+Guadalajara" target="_blank" rel="noopener">4.8 en Google, 502 opiniones</a>
+        </div>
+        <p class="estado"></p>
+      </div>
+      <div class="corte">
+        <canvas id="perro" width="1000" height="820" role="img" aria-label="Perro de pelo largo al que puedes cortarle el pelo"></canvas>
+        <div class="control"><p id="avance" aria-live="polite">Pásale la tijera para cortarle el pelo</p><button type="button" id="otra">Otra vez</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicios" id="servicios">
+    <div class="ancho">
+      <h2>Una vuelta y sales con todo</h2>
+      <ul>
+        <li><h3>Consulta</h3><p>Diagnóstico, tratamiento y seguimiento.</p></li>
+        <li><h3>Cirugía</h3><p>Te explican el procedimiento antes de decidir.</p></li>
+        <li><h3>Estética</h3><p>Baño y corte según su raza y su pelo.</p></li>
+        <li><h3>Accesorios</h3><p>Ropa y artículos en la tienda.</p></li>
+        <li><h3>Despedida</h3><p>Cremación y urna, cuando llega el momento.</p></li>
+        <li><h3>Estacionamiento</h3><p>Propio y exclusivo para clientes.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="horario ancho" id="horario">
+    <h2>A qué hora ir</h2>
+    <p class="grande">De lunes a viernes se cierra de 2 a 4 para comer. La línea marca la hora de ahora.</p>
+    <div class="semana" role="img" aria-label="Lunes a viernes de 10 a 2 y de 4 a 7. Sábado de 10 a 3. Domingo cerrado."></div>
+  </section>
+
+  <section class="temas">
+    <div class="ancho">
+      <div>
+        <h2>De qué hablan sus clientes</h2>
+        <p class="grande">Los temas que más se repiten en sus opiniones de Google.</p>
+        <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Clinica+Veterinaria+Ghene+Mil+Cumbres+102+Guadalajara" target="_blank" rel="noopener">Leer las opiniones</a>
+      </div>
+      <dl>
+        <div style="--n:25"><dt>Precios</dt><dd>25 opiniones</dd></div>
+        <div style="--n:17"><dt>Calidad</dt><dd>17 opiniones</dd></div>
+        <div style="--n:9"><dt>Trabajo</dt><dd>9 opiniones</dd></div>
+        <div style="--n:7"><dt>Diagnóstico</dt><dd>7 opiniones</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="lugar ancho" id="ubicacion">
+    <div>
+      <h2>Mil Cumbres 102, interior B</h2>
+      <p class="grande">Independencia, 44379 Guadalajara, Jalisco</p>
+      <dl class="horas">
+        <div data-dias="0,1,2,3,4"><dt>Lunes a viernes</dt><dd>10 a.m. a 2 p.m. y 4 a 7 p.m.</dd></div>
+        <div data-dias="5"><dt>Sábado</dt><dd>10 a.m. a 3 p.m.</dd></div>
+        <div data-dias="6"><dt>Domingo</dt><dd>Cerrado</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Clinica+Veterinaria+Ghene+Mil+Cumbres+102+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="enlace" href="tel:+523336381101">Llamar al 33 3638 1101</a>
+      </div>
+    </div>
+    <iframe title="Mapa de Veterinaria Ghene" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Clinica+Veterinaria+Ghene+Mil+Cumbres+102+Guadalajara&amp;hl=es-419&amp;z=16&amp;output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <img src="/demos/veterinaria-ghene/img/logo-claro.svg" alt="Veterinaria Ghene" width="2095" height="960">
+    <p class="legal">Aquí van las cédulas de los médicos veterinarios y el aviso de privacidad, cuando el negocio los proporcione.</p>
+  </div>
+</footer>
+<div class="fija">
+  <a href="tel:+523336381101">Llamar</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Clinica+Veterinaria+Ghene+Mil+Cumbres+102+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+</div>
+<script src="/demos/comun/base.js"></script>
+<script src="/demos/veterinaria-ghene/app.js"></script>
+</body>
+</html>

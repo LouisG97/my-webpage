@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: no debe aparecer en Google. Quitar esta línea solo al publicar en el dominio del cliente. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de sitio para Hospital Veterinario Arboledas | José Luis Gómez</title>
+<meta name="description" content="Propuesta de diseño. No es el sitio oficial del Hospital Veterinario Arboledas.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="/demos/hospital-arboledas/img/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="/demos/comun/base.css">
+<link rel="stylesheet" href="/demos/hospital-arboledas/estilos.css">
+</head>
+<body data-horario="[[0,24],[0,24],[0,24],[0,24],[0,24],[0,24],[0,24]]">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="propuesta">Propuesta de diseño de <a href="https://joseluisgomez.com.mx/">José Luis Gómez</a>. No es el sitio oficial del Hospital Veterinario Arboledas.</p>
+
+<header class="barra">
+  <a class="marca" href="#contenido"><img src="/demos/hospital-arboledas/img/marca.svg" alt="" width="1258" height="1294"><span>Hospital Veterinario <b>Arboledas</b></span></a>
+  <nav aria-label="Principal">
+    <a href="#precios">Precios</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="tel" href="tel:+523336231208">33 3623 1208</a>
+</header>
+
+<main id="contenido">
+  <section class="hero">
+    <div class="ancho">
+      <div>
+        <h1>Para ver lo que una consulta no alcanza a ver</h1>
+        <p class="grande">Hospital Veterinario Arboledas tiene tomografía, resonancia magnética y médicos las 24 horas, sobre avenida Cruz del Sur.</p>
+        <div class="acciones">
+          <a class="boton" href="tel:+523336231208">Llamar al hospital</a>
+          <a class="enlace" href="#precios">Ver precios</a>
+        </div>
+        <p class="estado"></p>
+      </div>
+      <div class="tomografo">
+        <canvas id="corte" width="640" height="460" role="img" aria-label="Corte ilustrado del cuerpo de un perro en el punto elegido"></canvas>
+        <div class="zona" aria-live="polite"><h2 id="zona"></h2><p id="zona-texto"></p></div>
+        <label for="mesa">Desliza para recorrer el cuerpo
+          <svg viewBox="0 0 600 250" aria-hidden="true"><path d="M40 92C48 70 78 62 100 60L112 28 136 54C152 62 164 78 180 90 224 100 330 92 420 96 442 84 470 60 518 38 526 36 530 46 524 50 490 72 468 100 462 124 466 150 470 168 462 188L472 240H446L434 196C426 180 420 172 408 164 350 172 290 178 238 172L234 240H208L204 172C180 160 160 142 150 122 130 124 110 122 92 118 66 118 42 112 40 92Z"/><rect id="haz" x="0" y="0" width="7" height="250"/></svg>
+          <input id="mesa" type="range" min="0" max="100" value="46">
+        </label>
+        <p class="fuente">Ilustración simplificada, no es un estudio real.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="precios" id="precios">
+    <div class="ancho">
+      <div class="intro">
+        <h2>Calcula tu visita antes de salir de casa</h2>
+        <p class="grande">Marca lo que necesitas. Son los precios de la lista que está en su recepción.</p>
+        <div class="total" aria-live="polite"><p>Total aproximado</p><output id="total">$450</output><p id="detalle"></p></div>
+        <p class="fuente">Precios tomados de una foto de la lista publicada en Google, por confirmar con el hospital. La consulta no incluye medicamentos.</p>
+      </div>
+      <form id="lista"></form>
+    </div>
+  </section>
+
+  <section class="servicios" id="servicios">
+    <div class="ancho">
+      <p class="anio">1988</p>
+      <div>
+        <h2>El año en que empezó el hospital</h2>
+        <p class="grande">Desde entonces suma 5,153 opiniones en Google, con 4.4 de calificación. Hoy ofrece consulta, cirugía, laboratorio, rayos X, vacunación, neurología y hospitalización, además de caminadora acuática para rehabilitación.</p>
+        <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Hospital+Veterinario+Arboledas+Av.+Cruz+del+Sur+2909+Guadalajara" target="_blank" rel="noopener">Leer las opiniones en Google</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lugar ancho" id="ubicacion">
+    <div>
+      <h2>Av. Cruz del Sur 2909</h2>
+      <p class="grande">Bosques de la Victoria, 44540 Guadalajara, Jalisco</p>
+      <dl class="horas">
+        <div data-dias="0,1,2,3,4,5,6"><dt>Todos los días</dt><dd>24 horas</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hospital+Veterinario+Arboledas+Av.+Cruz+del+Sur+2909+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="enlace" href="tel:+523336231208">Llamar al 33 3623 1208</a>
+      </div>
+    </div>
+    <iframe title="Mapa de Hospital Veterinario Arboledas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Hospital+Veterinario+Arboledas+Av.+Cruz+del+Sur+2909+Guadalajara&amp;hl=es-419&amp;z=16&amp;output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <span class="marca"><img src="/demos/hospital-arboledas/img/marca-clara.svg" alt="" width="1258" height="1294"><span>Hospital Veterinario <b>Arboledas</b></span></span>
+    <a href="https://www.instagram.com/hospitalveterinarioarboledas/" target="_blank" rel="noopener">Instagram</a>
+    <p class="legal">Aquí van las cédulas de los médicos veterinarios y el aviso de privacidad, cuando el negocio los proporcione.</p>
+  </div>
+</footer>
+<div class="fija">
+  <a href="tel:+523336231208">Llamar</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Hospital+Veterinario+Arboledas+Av.+Cruz+del+Sur+2909+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+</div>
+<script src="/demos/comun/base.js"></script>
+<script src="/demos/hospital-arboledas/app.js"></script>
+</body>
+</html>

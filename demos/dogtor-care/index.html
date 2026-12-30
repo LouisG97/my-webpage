@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- DEMO: no debe aparecer en Google. Quitar esta línea solo al publicar en el dominio del cliente. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de sitio para Dogtor Care | José Luis Gómez</title>
+<meta name="description" content="Propuesta de diseño. No es el sitio oficial de Dogtor Care.">
+<meta name="theme-color" content="#0b2f56">
+<link rel="icon" type="image/svg+xml" href="/demos/dogtor-care/img/icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300..900&amp;display=swap">
+<link rel="stylesheet" href="/demos/comun/base.css">
+<link rel="stylesheet" href="/demos/dogtor-care/estilos.css">
+</head>
+<body data-horario="[[0,24],[0,24],[0,24],[0,24],[0,24],[0,24],[0,24]]">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="propuesta">Propuesta de diseño de <a href="https://joseluisgomez.com.mx/">José Luis Gómez</a>. No es el sitio oficial de Dogtor Care.</p>
+
+<header class="barra">
+  <a class="marca" href="#contenido"><img src="/demos/dogtor-care/img/logo.svg" alt="Dogtor Care" width="14700" height="3040"></a>
+  <nav aria-label="Principal">
+    <a href="#urgencia">¿Es urgencia?</a>
+    <a href="#areas">Perros y gatos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="tel" href="tel:+523331126142">33 3112 6142</a>
+</header>
+
+<main id="contenido">
+  <section class="hero">
+    <div class="hero-texto">
+      <h1>Abierto a las <output id="hora" for="reloj">3:00 a.m.</output></h1>
+      <p class="grande">Y a cualquier otra hora. Dogtor Care es un hospital veterinario que atiende todos los días, las 24 horas, sobre avenida Alcalde.</p>
+      <div class="acciones">
+        <a class="boton" href="tel:+523331126142">Llamar al hospital</a>
+        <a class="enlace" href="#urgencia">¿Es urgencia?</a>
+      </div>
+    </div>
+    <div class="escena">
+      <svg id="calle" viewBox="0 0 800 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="El hospital abierto, con el cielo a la hora elegida">
+        <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop id="c1" offset="0" stop-color="#071d38"/><stop id="c2" offset="1" stop-color="#1c4a78"/></linearGradient></defs>
+        <rect width="800" height="620" fill="url(#cielo)"/>
+        <g id="estrellas" fill="#fff"></g>
+        <circle id="astro" r="38" cx="400" cy="140" fill="#fff"/>
+        <g id="ciudad"><path d="M0 470V330H90V290H170V360H240V470ZM590 470V310H660V270H730V340H800V470Z"/></g>
+        <path fill="#0b2f56" d="M170 250H640V520H170Z"/><path fill="#70c2e6" d="M150 232H660V262H150Z"/>
+        <g fill="#ffe9a8" id="ventanas"><rect x="205" y="300" width="100" height="90"/><rect x="505" y="300" width="100" height="90"/><rect x="355" y="330" width="100" height="190"/></g>
+        <path d="M405 330V520" stroke="#0b2f56" stroke-width="5"/>
+        <g fill="#0b2f56"><path d="M228 390V360L222 338 236 346H254L268 338 262 360V390Z"/><path d="M528 390V362C516 366 514 350 522 344 530 336 560 336 568 344 576 350 574 366 562 362V390Z"/></g>
+        <path d="M405 128V212M363 170H447" stroke="#abd47c" stroke-width="28" stroke-linecap="round"/>
+        <path fill="#06182e" d="M0 520H800V620H0Z"/><path d="M0 572H800" stroke="#ffe9a8" stroke-width="5" stroke-dasharray="52 40"/>
+      </svg>
+      <label for="reloj">Mueve la hora<input id="reloj" type="range" min="0" max="1439" step="10" value="180"></label>
+    </div>
+  </section>
+
+  <section class="urgencia" id="urgencia">
+    <div class="ancho">
+      <div>
+        <h2>¿Qué le pasa?</h2>
+        <div class="signos" role="group" aria-label="Elige lo que ves"></div>
+      </div>
+      <div class="indicacion" aria-live="polite">
+        <p class="nivel"></p>
+        <h3></h3>
+        <p class="grande"></p>
+        <a class="boton" href="tel:+523331126142">Llamar ahora</a>
+        <p class="fuente">Texto de ejemplo. Antes de publicarse lo revisa el médico del hospital.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="areas" id="areas" aria-label="Áreas separadas">
+    <div class="area gatos">
+      <svg viewBox="0 0 120 110" aria-hidden="true"><path d="M12 6 38 24H82L108 6V58A48 46 0 0 1 12 58Z"/><g class="ojos"><circle cx="42" cy="56" r="6"/><circle cx="78" cy="56" r="6"/><path d="M54 70H66L60 77Z"/></g></svg>
+      <h2>Gatos de este lado</h2>
+      <p class="grande">Un gato internado se estresa menos si no oye ni huele perros.</p>
+    </div>
+    <div class="area perros">
+      <svg viewBox="0 0 120 110" aria-hidden="true"><path d="M34 10H86C106 10 116 26 118 52L108 66 92 52V68A32 34 0 0 1 28 68V52L12 66 2 52C4 26 14 10 34 10Z"/><g class="ojos"><circle cx="46" cy="50" r="6"/><circle cx="74" cy="50" r="6"/><ellipse cx="60" cy="70" rx="10" ry="7"/></g></svg>
+      <h2>Perros de este otro</h2>
+      <p class="grande">Quienes han internado a su mascota aquí agradecen en Google que las áreas estén separadas.</p>
+    </div>
+  </section>
+
+  <section class="servicios ancho" id="servicios">
+    <h2>Lo que se resuelve en el hospital</h2>
+    <ul>
+      <li>Consulta y urgencias</li><li>Hospitalización</li><li>Cirugía</li><li>Laboratorio</li><li>Radiografías</li><li>Ultrasonido</li><li>Vacunas</li><li>Desparasitación</li><li>Estética</li>
+    </ul>
+    <p class="nota"><strong>4.8 en Google, 749 opiniones.</strong> Consultado en diciembre de 2026. <a href="https://www.google.com/maps/search/?api=1&amp;query=Dogtor+Care+hospital+veterinario+24+horas+Av.+Fray+Antonio+Alcalde+2179+Guadalajara" target="_blank" rel="noopener">Leerlas en Google</a></p>
+  </section>
+
+  <section class="lugar ancho" id="ubicacion">
+    <div>
+      <h2>Av. Fray Antonio Alcalde 2179</h2>
+      <p class="grande">Santa Mónica, 44220 Guadalajara, Jalisco</p>
+      <dl class="horas">
+        <div data-dias="0,1,2,3,4,5,6"><dt>Todos los días</dt><dd>24 horas</dd></div>
+      </dl>
+      <div class="acciones">
+        <a class="boton" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dogtor+Care+hospital+veterinario+24+horas+Av.+Fray+Antonio+Alcalde+2179+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="enlace" href="tel:+523331126142">Llamar al 33 3112 6142</a>
+      </div>
+    </div>
+    <iframe title="Mapa de Dogtor Care" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dogtor+Care+hospital+veterinario+24+horas+Av.+Fray+Antonio+Alcalde+2179+Guadalajara&amp;hl=es-419&amp;z=16&amp;output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <img src="/demos/dogtor-care/img/logo-claro.svg" alt="Dogtor Care" width="14700" height="3040">
+    <a href="https://www.instagram.com/dogtor_care/" target="_blank" rel="noopener">Instagram</a>
+    <p class="legal">Aquí van las cédulas de los médicos veterinarios y el aviso de privacidad, cuando el negocio los proporcione.</p>
+  </div>
+</footer>
+<div class="fija">
+  <a href="tel:+523331126142">Llamar</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dogtor+Care+hospital+veterinario+24+horas+Av.+Fray+Antonio+Alcalde+2179+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+</div>
+<script src="/demos/comun/base.js"></script>
+<script src="/demos/dogtor-care/app.js"></script>
+</body>
+</html>
