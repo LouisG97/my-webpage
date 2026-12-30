@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f6fd">
+<title>Nova Space</title>
+<link rel="icon" type="image/png" href="/nova/img/icono-48.png">
+<link rel="apple-touch-icon" href="/nova/img/icono-180.png">
+<link rel="manifest" href="/nova/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/nova/nova.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
+<script type="module" src="/nova/app.js"></script>
+</head>
+<body data-p="espera">
+<main id="acceso">
+  <img src="/nova/img/logo.webp" width="653" height="700" alt="Nova Space">
+  <form id="entrar" novalidate>
+    <h1>Administración</h1>
+    <div class="campo"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" autocomplete="username" inputmode="email"></div>
+    <div class="campo"><label for="clave">Contraseña</label><div class="clave"><input id="clave" name="clave" type="password" autocomplete="current-password"><button type="button" id="ver">Mostrar</button></div></div>
+    <p class="error" role="alert" hidden></p>
+    <button class="b p">Entrar</button>
+  </form>
+</main>
+<div id="carga"><img src="/nova/img/nova.webp" width="480" height="208" alt="Nova Space"><p role="status">Cargando la información…</p><button class="b" hidden>Intentar de nuevo</button><button class="b enlace" data-salir>Cerrar sesión</button></div>
+<div id="app">
+  <aside><a class="logo" href="#/inicio"><img src="/nova/img/nova.webp" width="480" height="208" alt="Nova Space, inicio"></a><button class="buscar" data-do="buscar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span>Buscar</span><kbd>/</kbd></button>
+    <nav id="menu" aria-label="Secciones"></nav><div class="sesion"><small id="quien"></small><button class="b enlace" data-salir>Cerrar sesión</button></div></aside>
+  <main id="vista"></main>
+  <nav id="barra" aria-label="Navegación"></nav>
+</div>
+<div id="toast" role="status"></div>
+<noscript>Nova Space necesita JavaScript para funcionar.</noscript>
+</body>
+</html>

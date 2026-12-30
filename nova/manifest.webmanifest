@@ -1,0 +1,15 @@
+{
+  "name": "Nova Space",
+  "short_name": "Nova Space",
+  "lang": "es-MX",
+  "start_url": "/nova/",
+  "scope": "/nova/",
+  "display": "standalone",
+  "background_color": "#f5f6fd",
+  "theme_color": "#f5f6fd",
+  "icons": [
+    { "src": "/nova/img/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/nova/img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/nova/img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
